@@ -1,0 +1,107 @@
+{
+ "asOf": "2026-12-20",
+ "nextReview": "2027-03-20",
+ "notes": "Monthly amounts in local currency. Rent tiers: room = private room in a shared flat; b = budget area, m = mid-range area, p = premium area (1, 2, 3 = bedrooms); villa = 3-4 bedroom villa or compound house in a premium community. util = electricity, water and cooling for a 1-bedroom; other homes scale from it. groc = groceries per adult at frugal level. dine = eating out and leisure per adult at the optimised level. pt = public transport and cabs per adult. tolls = road tolls and paid parking for one car. school = annual tuition per child: [budget Indian curriculum, mid-range, premium international]. housingFee = municipality housing fee as % of rent (UAE only).",
+ "usdPer": {"AED": 3.6725, "SAR": 3.75, "QAR": 3.64, "KWD": 0.307, "BHD": 0.376, "OMR": 0.3845},
+ "car": {
+  "sedanUSD": 26000, "suvUSD": 60000, "downPct": 20, "years": 5, "ratePct": 5.5,
+  "insurancePct": 3, "registrationUSD": 150, "upkeepUSD": {"sedan": 60, "suv": 100}, "litres": {"sedan": 100, "suv": 170},
+  "note": "Optimised: a mid-size sedan such as a Toyota Camry. Lavish: a mid-size SUV such as a Toyota Land Cruiser Prado. 20% down, 5-year loan at 5.5%, about 1,200 km a month."
+ },
+ "sources": {
+  "fuel": ["YallaMotor, GCC fuel prices December 2026", "https://www.yallamotor.com/news/gcc-fuel-prices-december-2026-56070"],
+  "levy": ["Saudi dependent fee guide 2026", "https://hijri-calendars.com/blog/saudi-dependent-fee-guide-2026?lang=en"]
+ },
+ "countries": {
+  "ae": {
+   "name": "United Arab Emirates", "short": "UAE", "cur": "AED", "fuel": 3.16, "levyPerDependent": 0,
+   "cities": [
+    {"id": "dxb", "name": "Dubai", "housingFee": 5,
+     "rent": {"room": 2500, "b1": 5100, "b2": 6400, "m1": 6600, "m2": 9400, "p1": 8600, "p2": 13100, "p3": 20750, "villa": 27300},
+     "areas": {"b": "International City or Al Nahda", "m": "JVC or Arjan", "p": "Dubai Marina or Downtown", "v": "Dubai Hills or Tilal Al Ghaf"},
+     "util": 500, "net": 350, "mob": 150, "groc": 900, "dine": 1000, "pt": 450, "tolls": 300,
+     "school": [12000, 30000, 95000],
+     "src": {"rent": ["Bayut Dubai rental report H1 2026", "https://www.bayut.com/mybayut/dubai-rental-market-report-h1-2026"], "living": ["Real Estate Club Dubai, monthly cost breakdown 2026", "https://realestateclubdubai.com/blog/dubai-life/is-dubai-expensive-to-live-in-monthly-cost-breakdown-2026"], "school": ["Dubai school fees 2026", "https://realestateclubdubai.com/blog/dubai-life/dubai-school-fees-2026-khda-cap-curriculum-ranges-family-budget"]}},
+    {"id": "auh", "name": "Abu Dhabi", "housingFee": 3,
+     "rent": {"room": 2200, "b1": 5100, "b2": 6400, "m1": 7400, "m2": 10200, "p1": 9300, "p2": 13400, "p3": 17600, "villa": 26000},
+     "areas": {"b": "Khalifa City or Al Shamkha", "m": "Al Reem Island or Al Khalidiyah", "p": "Yas Island or Al Raha Beach", "v": "Yas Island or Al Bateen"},
+     "util": 450, "net": 350, "mob": 150, "groc": 900, "dine": 950, "pt": 600, "tolls": 150,
+     "school": [12000, 35000, 80000],
+     "src": {"rent": ["Bayut Abu Dhabi rental report H1 2026", "https://www.bayut.com/mybayut/abu-dhabi-rental-market-report-h1-2026/"], "living": ["Real Estate Club Dubai, UAE monthly costs 2026 (Dubai figures applied)", "https://realestateclubdubai.com/blog/dubai-life/is-dubai-expensive-to-live-in-monthly-cost-breakdown-2026"], "school": ["UAE school fees 2026 (Dubai ranges applied)", "https://realestateclubdubai.com/blog/dubai-life/dubai-school-fees-2026-khda-cap-curriculum-ranges-family-budget"]}},
+    {"id": "shj", "name": "Sharjah", "housingFee": 2, "estimated": true,
+     "rent": {"room": 1600, "b1": 3300, "b2": 4600, "m1": 4200, "m2": 5800, "p1": 5500, "p2": 7500, "p3": 10000, "villa": 10800},
+     "areas": {"b": "Al Nahda or Al Taawun", "m": "Al Majaz or Al Khan", "p": "Aljada or Al Mamzar waterfront", "v": "Al Rahmaniya or Tilal City"},
+     "util": 450, "net": 350, "mob": 150, "groc": 800, "dine": 700, "pt": 550, "tolls": 100,
+     "school": [9000, 25000, 55000],
+     "src": {"rent": ["Gulf News, Sharjah rents (average AED 60,000 a year, Jan 2026); tiers estimated", "https://gulfnews.com/business/property/sharjah-rents-surge-as-demand-reshapes-housing-choices-across-the-emirate-1.500468091"], "living": ["Real Estate Club Dubai, UAE monthly costs 2026 (adjusted)", "https://realestateclubdubai.com/blog/dubai-life/is-dubai-expensive-to-live-in-monthly-cost-breakdown-2026"], "school": ["UAE school fees 2026 (adjusted)", "https://realestateclubdubai.com/blog/dubai-life/dubai-school-fees-2026-khda-cap-curriculum-ranges-family-budget"]}}
+   ]
+  },
+  "sa": {
+   "name": "Saudi Arabia", "short": "Saudi Arabia", "cur": "SAR", "fuel": 2.33, "levyPerDependent": 400,
+   "cities": [
+    {"id": "ruh", "name": "Riyadh", "housingFee": 0,
+     "rent": {"room": 1400, "b1": 2500, "b2": 3500, "m1": 3200, "m2": 5000, "p1": 4500, "p2": 7500, "p3": 9500, "villa": 18000},
+     "areas": {"b": "Al Malaz or Al Naseem", "m": "Al Yasmin or Al Malqa", "p": "Al Olaya or Hittin", "v": "a western-style compound"},
+     "util": 350, "net": 250, "mob": 100, "groc": 850, "dine": 700, "pt": 600, "tolls": 150,
+     "school": [8000, 25000, 60000],
+     "src": {"rent": ["Saudi Expats, housing cost comparison (Sept 2026 listings)", "https://saudiexpats.com/arar/guides/housing-cost-comparison-riyadh-vs-jeddah-vs-dammam-for-expat-mk5tdtn1"], "living": ["Expatica, cost of living in Riyadh", "https://www.expatica.com/sa/cost-of-living/riyadh/"], "school": ["Expatica, Riyadh (international primary about SAR 35,500 a year)", "https://www.expatica.com/sa/cost-of-living/riyadh/"]}},
+    {"id": "jed", "name": "Jeddah", "housingFee": 0,
+     "rent": {"room": 1200, "b1": 2300, "b2": 3000, "m1": 3300, "m2": 4000, "p1": 4500, "p2": 6000, "p3": 7500, "villa": 15000},
+     "areas": {"b": "Al Safa or Al Marwah", "m": "Al Rawdah or Al Salamah", "p": "Al Shati or Al Zahraa", "v": "a western-style compound"},
+     "util": 350, "net": 250, "mob": 100, "groc": 850, "dine": 700, "pt": 800, "tolls": 100,
+     "school": [7000, 22000, 55000],
+     "src": {"rent": ["Saudi Expats, housing cost comparison (Sept 2026 listings)", "https://saudiexpats.com/arar/guides/housing-cost-comparison-riyadh-vs-jeddah-vs-dammam-for-expat-mk5tdtn1"], "living": ["Expatica, Riyadh figures applied", "https://www.expatica.com/sa/cost-of-living/riyadh/"], "school": ["Expatica, Riyadh figures adjusted", "https://www.expatica.com/sa/cost-of-living/riyadh/"]}},
+    {"id": "dmm", "name": "Dammam / Khobar", "housingFee": 0,
+     "rent": {"room": 1000, "b1": 1900, "b2": 2500, "m1": 2550, "m2": 3100, "p1": 3500, "p2": 4600, "p3": 6000, "villa": 12000},
+     "areas": {"b": "central Dammam", "m": "Al Hamra or Thuqbah", "p": "Khobar Corniche", "v": "a western-style compound"},
+     "util": 330, "net": 250, "mob": 100, "groc": 800, "dine": 600, "pt": 700, "tolls": 100,
+     "school": [7000, 20000, 50000],
+     "src": {"rent": ["Saudi Expats, housing cost comparison (Sept 2026 listings)", "https://saudiexpats.com/arar/guides/housing-cost-comparison-riyadh-vs-jeddah-vs-dammam-for-expat-mk5tdtn1"], "living": ["Expatica, Riyadh figures adjusted", "https://www.expatica.com/sa/cost-of-living/riyadh/"], "school": ["Expatica, Riyadh figures adjusted", "https://www.expatica.com/sa/cost-of-living/riyadh/"]}}
+   ]
+  },
+  "qa": {
+   "name": "Qatar", "short": "Qatar", "cur": "QAR", "fuel": 2.10, "levyPerDependent": 0,
+   "cities": [
+    {"id": "doh", "name": "Doha", "housingFee": 0,
+     "rent": {"room": 1500, "b1": 3000, "b2": 4500, "m1": 5000, "m2": 7000, "p1": 8500, "p2": 15000, "p3": 19000, "villa": 18000},
+     "areas": {"b": "Old Airport, Al Mansoura or Al Wakrah", "m": "Al Sadd or Bin Mahmoud", "p": "The Pearl or Lusail", "v": "a West Bay Lagoon or Pearl villa"},
+     "util": 300, "net": 330, "mob": 120, "groc": 1000, "dine": 900, "pt": 400, "tolls": 100,
+     "school": [12000, 35000, 70000],
+     "src": {"rent": ["Qatar Living, rent trends by neighbourhood (Oct 2026)", "https://www.qatarliving.com/en/article/qatar-rent-trends-by-neighbourhood-october"], "living": ["Qatar Living, budgeting for young professionals 2026", "https://www.qatarliving.com/en/article/budgeting-young-professionals-qatar-monthly-plan"], "school": ["Qatar Living, expat school fees in Doha 2026", "https://www.qatarliving.com/en/article/expat-school-fees-doha-british-american-indian"]}}
+   ]
+  },
+  "kw": {
+   "name": "Kuwait", "short": "Kuwait", "cur": "KWD", "fuel": 0.105, "levyPerDependent": 0,
+   "cities": [
+    {"id": "kwi", "name": "Kuwait City", "housingFee": 0, "estimated": true,
+     "rent": {"room": 90, "b1": 200, "b2": 280, "m1": 290, "m2": 380, "p1": 450, "p2": 600, "p3": 800, "villa": 1100},
+     "areas": {"b": "Mangaf, Fahaheel or Farwaniya", "m": "Salmiya or Hawalli", "p": "Sharq or Shaab", "v": "a villa floor or compound in Mishref or Salwa"},
+     "util": 15, "net": 18, "mob": 8, "groc": 85, "dine": 80, "pt": 45, "tolls": 10,
+     "school": [900, 3000, 7000],
+     "src": {"rent": ["Gulf Times Now, cost of living in Kuwait 2026; tiers estimated", "https://gulftimesnow.com/cost-of-living-kuwait-2026-expat-budget-guide/"], "living": ["Gulf Times Now, cost of living in Kuwait 2026", "https://gulftimesnow.com/cost-of-living-kuwait-2026-expat-budget-guide/"], "school": ["Gulf Times Now, Kuwait school fees 2026", "https://gulftimesnow.com/cost-of-living-kuwait-2026-expat-budget-guide/"]}}
+   ]
+  },
+  "bh": {
+   "name": "Bahrain", "short": "Bahrain", "cur": "BHD", "fuel": 0.277, "levyPerDependent": 0,
+   "cities": [
+    {"id": "bah", "name": "Manama", "housingFee": 0, "estimated": true,
+     "rent": {"room": 120, "b1": 270, "b2": 350, "m1": 425, "m2": 550, "p1": 620, "p2": 850, "p3": 1200, "villa": 1500},
+     "areas": {"b": "Gudaibiya or Hoora", "m": "Juffair or Seef", "p": "Amwaj Islands", "v": "an Amwaj or Saar villa"},
+     "util": 40, "net": 20, "mob": 8, "groc": 85, "dine": 80, "pt": 45, "tolls": 10,
+     "school": [600, 2000, 4500],
+     "src": {"rent": ["Gulf Times Now, Bahrain cost of living 2026; tiers estimated", "https://gulftimesnow.com/bahrain-cost-of-living-2026/"], "living": ["Gulf Times Now, Bahrain cost of living 2026", "https://gulftimesnow.com/bahrain-cost-of-living-2026/"], "school": ["Gulf Times Now, Bahrain school fees 2026", "https://gulftimesnow.com/bahrain-cost-of-living-2026/"]}}
+   ]
+  },
+  "om": {
+   "name": "Oman", "short": "Oman", "cur": "OMR", "fuel": 0.239, "levyPerDependent": 0,
+   "cities": [
+    {"id": "mct", "name": "Muscat", "housingFee": 0, "estimated": true,
+     "rent": {"room": 110, "b1": 175, "b2": 240, "m1": 300, "m2": 390, "p1": 500, "p2": 750, "p3": 1000, "villa": 1000},
+     "areas": {"b": "Ruwi or Al Hail", "m": "Al Khuwair or Al Ghubrah", "p": "Al Mouj or Qurum", "v": "an Al Mouj or Shatti Al Qurum villa"},
+     "util": 45, "net": 25, "mob": 10, "groc": 80, "dine": 70, "pt": 45, "tolls": 10,
+     "school": [700, 2800, 6500],
+     "src": {"rent": ["Gulf Times Now, cost of living in Muscat 2026; tiers estimated", "https://gulftimesnow.com/cost-of-living-muscat-2026-expat-budget-guide/"], "living": ["Gulf Times Now, cost of living in Muscat 2026", "https://gulftimesnow.com/cost-of-living-muscat-2026-expat-budget-guide/"], "school": ["Gulf Times Now, Muscat school fees 2026", "https://gulftimesnow.com/cost-of-living-muscat-2026-expat-budget-guide/"]}}
+   ]
+  }
+ }
+}

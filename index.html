@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Expat life simulator</title>
+<meta name="claude:search" content="A Gulf relocation reality check. Pick a GCC country on a map, choose a city, enter the monthly salary offered, family size and a frugal, optimised or lavish lifestyle, and see rent, transport or car costs, groceries, utilities and school fees subtracted to show what is left at the end of the month, with a verdict from comfortable to not doable. Teal sea and sand map look; a cost of living calculator and salary affordability check for expats.">
+<meta name="description" content="Pick a GCC country, enter the salary you have been offered, your family size and lifestyle, and see rent, transport, living costs and school fees taken off to show what is realistically left each month.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1a1f);--ink:light-dark(#13232a,#e9f0f2);--mute:light-dark(#53636a,#9fb0b6);--line:light-dark(#dde3e5,#24353c);--soft:light-dark(#f2f5f6,#162329);
+--sea:light-dark(#136f86,#0c3644);--sea2:light-dark(#0f5d71,#0a2c38);--land:light-dark(#f4e7c9,#3b3527);--land2:light-dark(#d6ccb4,#2a271f);--border:light-dark(#b9a983,#4f4836);
+--acc:light-dark(#e8553a,#ff7a5c);--accfill:#e8553a;
+--good:light-dark(#157a4a,#4cc98a);--ok:light-dark(#2d6db5,#78aef0);--warn:light-dark(#b45309,#f0a04b);--bad:light-dark(#b91c1c,#ff7676);
+--c1:light-dark(#3c4a50,#c9d3d6);--c2:light-dark(#5f6e74,#a8b4b8);--c3:light-dark(#839298,#88959a);--c4:light-dark(#a6b3b8,#6c787d);--c5:light-dark(#c4ced1,#525d62);--c6:light-dark(#d9e0e2,#3d474b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Readex Pro",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3.5vw,48px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2,h3{margin:0;font-weight:500;line-height:1.08}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{background:var(--sea2);color:#eaf6f9;padding-block:12px}
+.top .wrap{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.top b{font-weight:500}
+.top span{font-size:13px;color:#a9d3de}
+/* screen 1 */
+.hero{background:var(--sea);color:#f3fbfd}
+.hero h2{font-size:clamp(30px,4.4vw,50px)}
+.hero .lead{margin:10px 0 0;color:#cfe9f0}
+.pick{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start;margin-top:20px}
+.pick.sel{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+@media(max-width:860px){.pick.sel{grid-template-columns:minmax(0,1fr)}}
+.hint{margin:6px 0 0;text-align:center;color:#cfe9f0;font-size:15px}
+#map{display:block;width:100%;height:auto;max-height:78vh}
+#map .c:focus-visible{outline:none;fill:#ffd8a8;stroke:#fff;stroke-width:3}
+#map .o{fill:var(--land2);stroke:var(--sea);stroke-width:1}
+#map .c{fill:var(--land);stroke:var(--border);stroke-width:1.2;cursor:pointer;transition:fill .15s}
+#map .c:hover,#map .c.hov{fill:#ffd8a8}
+#map .c.on{fill:var(--accfill);stroke:#fff}
+#map .lbl{font-size:22px;font-weight:500;fill:#13232a;pointer-events:none}
+#map .lbl.sea{fill:#f3fbfd}
+#map .ld{stroke:#f3fbfd;stroke-width:1.2;opacity:.8}
+#map .hit{fill:transparent;cursor:pointer}
+#map .city circle{fill:#13232a;stroke:#fff;stroke-width:2.5;cursor:pointer}
+#map .city.on circle{fill:#fff;stroke:#13232a}
+#map .city text{font-size:20px;font-weight:600;fill:#13232a;paint-order:stroke;stroke:#fff;stroke-width:4px;cursor:pointer}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #map .lbl{fill:#f4e7c9}}
+:root[data-theme=dark] #map .lbl{fill:#f4e7c9}
+.panel{background:var(--bg);color:var(--ink);border-radius:14px;padding:clamp(16px,2.2vw,24px)}
+.panel h3{font-size:26px}
+
+
+
+
+.f{margin-top:18px}
+.f>label,.f>.lab{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:15px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.money{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.money span{padding:0 14px;display:flex;align-items:center;background:var(--soft);color:var(--mute);font-weight:500}
+.money input{flex:1;border:0;background:transparent;font-size:20px;padding:10px 12px;min-height:52px;font-variant-numeric:tabular-nums}
+.money input:focus{outline:none}.money:focus-within{outline:3px solid var(--acc);outline-offset:1px}
+select{width:100%;min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:8px 12px;font-size:16px}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:420px){.tiers{grid-template-columns:minmax(0,1fr)}}
+.tiers button{text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;min-height:44px}
+.tiers button b{display:block;font-weight:600;font-size:16px}
+.tiers button small{display:block;font-size:13px;color:var(--mute);line-height:1.35;margin-top:2px}
+.tiers button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc)}
+.go{margin-top:20px;width:100%;min-height:54px;border:0;border-radius:12px;background:var(--accfill);color:#fff;font-size:18px;font-weight:500}
+.go:disabled{opacity:.5;cursor:default}
+.err{color:var(--bad);font-size:14px;margin:8px 0 0;min-height:1.2em}
+.linkbtn{background:none;border:0;padding:0;color:var(--mute);text-decoration:underline;font-size:14px;min-height:32px}
+/* screen 2 */
+.rhero{background:var(--sea);color:#f3fbfd}
+.back{background:transparent;border:1px solid #6fb4c6;color:#e7f6fa;border-radius:999px;padding:6px 14px;min-height:40px;font-size:14px}
+.ctx{margin:16px 0 6px;color:#cfe9f0;font-size:15px}
+.rhero h2{font-size:clamp(30px,4.6vw,52px);max-width:22ch}
+.verdict{display:inline-flex;gap:8px;align-items:center;margin-top:14px;background:#f3fbfd;color:#13232a;border-radius:999px;padding:6px 14px 6px 8px;font-weight:500}
+.verdict i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-size:14px}
+.verdict small{font-weight:400;color:#46575e}
+.scale{margin-top:26px}
+.sbar{display:flex;gap:2px;height:56px;border-radius:8px;overflow:hidden;background:#0b4a5a}
+.sbar i{display:block;height:100%;position:relative}
+.sbar i span{position:absolute;left:8px;top:50%;transform:translateY(-50%);font-size:13px;font-style:normal;color:light-dark(#13232a,#fff);white-space:nowrap;overflow:hidden;max-width:calc(100% - 12px)}
+.sbar i.left span{color:#fff;font-weight:500}
+.sbar i.dark span{color:light-dark(#fff,#13232a)}
+.sticks{display:flex;justify-content:space-between;font-size:13px;color:#cfe9f0;margin-top:6px}
+.short{margin-top:10px;font-size:15px;color:#ffd2c7}
+.cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cmp button{border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;text-align:left;min-height:44px}
+.cmp button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.cmp b{display:block;font-weight:500;font-size:15px}
+.cmp strong{display:block;font-size:clamp(18px,2.4vw,26px);font-weight:500;font-variant-numeric:tabular-nums;line-height:1.2;margin-top:2px}
+.cmp small{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute)}
+.cmp .mini{height:6px;background:var(--soft);border-radius:3px;margin-top:8px;overflow:hidden}
+.cmp .mini i{display:block;height:100%;border-radius:3px}
+@media(max-width:560px){.cmp{grid-template-columns:minmax(0,1fr)}}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:900px){.sec{grid-template-columns:minmax(0,1fr)}}
+h3.t{font-size:24px;margin-bottom:12px}
+.lines{border-top:1px solid var(--line)}
+.ln{display:grid;grid-template-columns:14px minmax(0,1fr) 150px;gap:12px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line)}
+.ln .sw{width:14px;height:14px;border-radius:3px;margin-top:5px}
+.ln b{font-weight:500;display:block}
+.ln p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.ln p a{color:var(--mute)}
+.amt{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.amt label{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;overflow:hidden;width:100%;background:var(--bg)}
+.amt label span{font-size:13px;color:var(--mute);padding:0 6px 0 8px}
+.amt input{border:0;background:transparent;width:100%;text-align:right;font-size:16px;padding:8px 10px 8px 0;min-height:42px;font-variant-numeric:tabular-nums}
+.amt input:focus{outline:none}.amt label:focus-within{outline:3px solid var(--acc);outline-offset:1px}
+.amt .ed{font-size:12px;color:var(--acc)}
+.amt .ed button{background:none;border:0;color:var(--acc);text-decoration:underline;font-size:12px;padding:0 0 0 4px;min-height:24px}
+@media(max-width:520px){.ln{grid-template-columns:14px minmax(0,1fr)}.amt{grid-column:2;align-items:stretch}}
+.tot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:16px 0 0;font-variant-numeric:tabular-nums}
+.tot div:nth-child(even){text-align:right}
+.tot .big{font-size:24px;font-weight:500}
+.side{background:var(--soft);border-radius:14px;padding:18px 20px;font-size:15px}
+.side h4{margin:0 0 6px;font-size:16px;font-weight:500}
+.side ul{margin:0 0 14px;padding-left:18px}
+.side p{margin:0 0 12px}
+.side a{color:inherit}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin-top:8px}
+.legend span{display:flex;gap:6px;align-items:center}
+.legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top band"><div class="wrap"><b>Expat life simulator</b><span id="asof">Loading cost data…</span></div></div>
+
+<div id="v1">
+ <section class="hero band">
+  <div class="wrap">
+   <h2>Can you live well on the salary you've been offered?</h2>
+   <p class="lead">Tap a Gulf country on the map, tell us the offer and how you want to live, and see what's realistically left at the end of each month.</p>
+   <div class="pick" id="pick">
+    <div><svg id="map" viewBox="0 0 1000 760" role="img" aria-label="Map of the six GCC countries. Select a country to begin."></svg><p class="hint" id="hint">Tap a country to start</p></div>
+    <div class="panel" id="panel" hidden></div>
+   </div>
+  </div>
+ </section>
+</div>
+
+<div id="v2" hidden>
+ <section class="rhero band">
+  <div class="wrap">
+   <button type="button" class="back" id="back">← Change details</button>
+   <p class="ctx" id="ctx"></p>
+   <h2 id="headline"></h2>
+   <div class="verdict" id="verdict"></div>
+   <div class="scale">
+    <div class="sbar" id="sbar"></div>
+    <div class="sticks"><span>0</span><span id="sMax"></span></div>
+    <div class="short" id="short"></div>
+   </div>
+  </div>
+ </section>
+ <section class="band" style="padding-bottom:0">
+  <div class="wrap">
+   <h3 class="t">How the three lifestyles compare</h3>
+   <div class="cmp" id="cmp"></div>
+  </div>
+ </section>
+ <section class="band">
+  <div class="wrap sec">
+   <div>
+    <h3 class="t">Where the salary goes</h3>
+    <div class="lines" id="lines"></div>
+    <div class="tot" id="tot"></div>
+   </div>
+   <aside class="side" id="side"></aside>
+  </div>
+ </section>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FAMS = {single:{l:'Single', a:1, k:0}, couple:{l:'Couple', a:2, k:0}, c1:{l:'Couple with 1 kid', a:2, k:1}, c2:{l:'Couple with 2 kids', a:2, k:2}};
+const TIERS = ['frugal', 'optimised', 'lavish'];
+const TL = {frugal:'Frugal', optimised:'Optimised', lavish:'Lavish'};
+const ORDER = ['kw', 'sa', 'bh', 'qa', 'ae', 'om'];
+let D = null, M = null;
+let S = {view:1, c:null, city:null, salary:'', fam:'single', tier:'optimised', ov:{}};
+
+const small = cur => ['KWD','BHD','OMR'].includes(cur);
+const rnd = (v, cur) => small(cur) ? Math.round(v) : Math.round(v / 10) * 10;
+const money = (v, cur) => `${v < 0 ? '−' : ''}${cur} ${Math.round(Math.abs(v)).toLocaleString('en-US')}`;
+const ctry = () => D.countries[S.c];
+const cityOf = () => ctry()?.cities.find(x => x.id === S.city);
+function fmtDate(s, o) { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d || 1).toLocaleDateString('en-GB', o); }
+
+// ---------- model ----------
+function home(c, fam, tier) {
+ const a = c.areas;
+ if (tier === 'frugal') return fam === 'single' ? ['room', 1, .35, 'Private room in a shared flat', true] : fam === 'couple' ? ['room', 1.35, .45, 'Larger private room in a shared flat', true] : [fam === 'c1' ? 'b1' : 'b2', 1, fam === 'c1' ? 1 : 1.4, `${fam === 'c1' ? '1' : '2'}-bedroom flat in a budget area such as ${a.b}`];
+ if (tier === 'optimised') return fam === 'single' || fam === 'couple' ? ['m1', 1, 1, `1-bedroom apartment in ${a.m}`] : ['m2', 1, 1.4, `2-bedroom apartment in ${a.m}`];
+ return fam === 'single' ? ['p1', 1, 1, `1-bedroom apartment in ${a.p}`] : fam === 'couple' ? ['p2', 1, 1.4, `2-bedroom apartment in ${a.p}`] : fam === 'c1' ? ['p3', 1, 1.9, `3-bedroom apartment in ${a.p}`] : ['villa', 1, 3, `3–4 bedroom villa in ${a.v}`];
+}
+function calc(cKey, cityId, fam, tier, salary) {
+ const C = D.countries[cKey], c = C.cities.find(x => x.id === cityId), cur = C.cur, F = FAMS[fam], ti = TIERS.indexOf(tier);
+ const usd = v => v * D.usdPer[cur];
+ const [hk, hm, uf, hdesc, shared] = home(c, fam, tier);
+ const L = [];
+ const add = (key, label, amt, desc, src) => { if (amt > 0) L.push({key, label, amt:rnd(amt, cur), desc, src}); };
+ const rent = c.rent[hk] * hm;
+ add('rent', 'Rent', rent, hdesc, c.src.rent);
+ if (c.housingFee && !shared) add('fee', 'Municipality housing fee', rent * c.housingFee / 100, `${c.housingFee}% of rent, billed with electricity and water`, c.src.rent);
+ add('util', 'Electricity, water and cooling', c.util * uf, shared ? 'Your share of the flat\'s bills' : 'Higher in summer, when air conditioning runs all day', c.src.living);
+ add('net', 'Internet and mobile', c.net * (shared ? .3 : 1) + c.mob * F.a * (tier === 'lavish' ? 1.5 : 1), `Home broadband${shared ? ' (shared)' : ''} and ${F.a === 1 ? 'a phone plan' : 'two phone plans'}`, c.src.living);
+ add('groc', 'Groceries', c.groc * (F.a + .6 * F.k) * [1, 1.25, 2][ti], ['Cooking at home, mostly local brands', 'Cooking at home with some imported brands', 'Premium supermarkets and imported produce'][ti], c.src.living);
+ add('dine', 'Eating out and leisure', c.dine * (F.a + .3 * F.k) * [.4, 1, 2.5][ti], ['Cheap eats now and then, free outings', 'Dining out weekly, cinema, a gym', 'Regular restaurants, brunches, clubs and weekends away'][ti], c.src.living);
+ let carNote = null;
+ if (tier === 'frugal') add('move', 'Public transport and cabs', c.pt * (F.a + .3 * F.k), 'Metro or buses where they exist, ride-hailing for the rest', c.src.living);
+ else {
+  const K = D.car, type = tier === 'lavish' ? 'suv' : 'sedan', price = usd(type === 'suv' ? K.suvUSD : K.sedanUSD);
+  const P = price * (1 - K.downPct / 100), r = K.ratePct / 1200, n = K.years * 12;
+  const emi = P * r / (1 - (1 + r) ** -n), fuel = K.litres[type] * C.fuel, ins = price * K.insurancePct / 100 / 12, upk = usd(K.upkeepUSD[type]) + usd(K.registrationUSD) / 12;
+  const parts = [['loan EMI', emi], ['fuel', fuel], ['insurance', ins], ['upkeep and registration', upk], ['tolls and parking', c.tolls]];
+  add('move', type === 'suv' ? 'Car: mid-size SUV' : 'Car: mid-size sedan', parts.reduce((s, p) => s + p[1], 0), parts.map(([l, v]) => `${l} ${money(rnd(v, cur), cur)}`).join(' · '), D.sources.fuel);
+  carNote = `car down payment of ${money(rnd(price * K.downPct / 100, cur), cur)} (car price about ${money(rnd(price, cur), cur)})`;
+ }
+ if (F.k) add('school', 'School fees', c.school[ti] * F.k / 12, `${F.k} child${F.k > 1 ? 'ren' : ''} at ${['a budget Indian-curriculum school', 'a mid-range school (top Indian or lower-fee British)', 'a premium international school'][ti]}, about ${money(rnd(c.school[ti], cur), cur)} a year each, spread over 12 months`, c.src.school);
+ const deps = F.a - 1 + F.k;
+ if (C.levyPerDependent && deps) add('levy', 'Dependent fee', C.levyPerDependent * deps, `${money(C.levyPerDependent, cur)} a month for each family member on your iqama`, D.sources.levy);
+ // overrides
+ L.forEach(x => { const k = [cityId, fam, tier, x.key].join('|'); x.base = x.amt; if (k in S.ov) { x.amt = S.ov[k]; x.edited = true; } x.ok = k; });
+ const costs = L.reduce((s, x) => s + x.amt, 0), left = salary - costs;
+ return {C, c, cur, L, costs, left, salary, carNote, pct:salary > 0 ? left / salary * 100 : 0};
+}
+function verdict(p, left) {
+ if (left < 0) return {k:'bad', l:'Not doable', d:'Costs are higher than the salary', i:'✕'};
+ if (p < 10) return {k:'warn', l:'Tight', d:'Under 10% of salary left', i:'!'};
+ if (p < 25) return {k:'ok', l:'Manageable', d:'10–25% of salary left', i:'✓'};
+ return {k:'good', l:'Comfortable', d:'25% or more of salary left', i:'✓'};
+}
+
+// ---------- map ----------
+const LABELS = {sa:[395,335,'Saudi Arabia',0], ae:[705,338,'UAE',0], om:[820,470,'Oman',0], qa:[668,232,'Qatar',1,[624,262]], bh:[596,178,'Bahrain',1,[588,230]], kw:[540,88,'Kuwait',1,[492,95]]};
+function drawMap() {
+ const m = $('map');
+ let h = M.other.map(d => `<path class="o" d="${d}"/>`).join('');
+ h += ORDER.map(k => `<path class="c ${S.c === k ? 'on' : ''}" data-c="${k}" tabindex="0" role="button" aria-label="${esc(D.countries[k].name)}" d="${M.gcc[k]}"><title>${esc(D.countries[k].name)}</title></path>`).join('');
+ h += Object.entries(LABELS).map(([k, [x, y, t, sea, ld]]) => (ld ? `<line class="ld" x1="${x + (k === 'kw' || k === 'qa' ? -6 : 0)}" y1="${y + (k === 'bh' ? 8 : -6)}" x2="${ld[0]}" y2="${ld[1]}"/><circle class="hit" data-c="${k}" cx="${ld[0]}" cy="${ld[1]}" r="26"/>` : '') + `<text class="lbl ${sea ? 'sea' : ''}" x="${x}" y="${y}" text-anchor="${k === 'sa' || k === 'ae' || k === 'om' ? 'middle' : 'start'}">${t}</text>`).join('');
+ if (S.c) h += ctry().cities.map(c => { const [x, y] = M.cities[c.id]; const left = ['shj', 'dxb', 'bah', 'dmm'].includes(c.id); const dy = c.id === 'shj' ? -10 : c.id === 'dxb' ? 22 : 6; return `<g class="city ${S.city === c.id ? 'on' : ''}" data-city="${c.id}" role="button" aria-label="${esc(c.name)}"><circle cx="${x}" cy="${y}" r="8"/><text x="${x + (left ? -14 : 14)}" y="${y + dy}" text-anchor="${left ? 'end' : 'start'}">${esc(c.name)}</text></g>`; }).join('');
+ m.innerHTML = h;
+ // zoom to selected country
+ if (S.c) {
+  const b = m.querySelector(`path[data-c="${S.c}"]`).getBBox();
+  let w = Math.max(b.width, 300), hh = Math.max(b.height, 230);
+  const ar = 1000 / 760; if (w / hh > ar) hh = w / ar; else w = hh * ar;
+  w *= 1.35; hh *= 1.35;
+  const x = Math.max(0, Math.min(1000 - w, b.x + b.width / 2 - w / 2)), y = Math.max(0, Math.min(760 - hh, b.y + b.height / 2 - hh / 2));
+  m.setAttribute('viewBox', `${x} ${y} ${Math.min(w, 1000)} ${Math.min(hh, 760)}`);
+  sizeMap(Math.min(w, 1000));
+ } else { m.setAttribute('viewBox', '0 0 1000 760'); sizeMap(1000); }
+}
+let vbW = 1000;
+function sizeMap(w) {
+ if (w) vbW = w;
+ const m = $('map'), u = vbW / (m.clientWidth || 600);
+ m.querySelectorAll('.lbl').forEach(t => t.style.fontSize = 17 * u + 'px');
+ m.querySelectorAll('.city text').forEach(t => { t.style.fontSize = 15 * u + 'px'; t.style.strokeWidth = 3.5 * u + 'px'; });
+ m.querySelectorAll('.city circle').forEach(c => { c.setAttribute('r', 6 * u); c.style.strokeWidth = 2 * u + 'px'; });
+ m.querySelectorAll('.hit').forEach(c => c.setAttribute('r', 22 * u));
+ m.querySelectorAll('.ld').forEach(l => l.style.strokeWidth = 1.2 * u + 'px');
+}
+const mapRO = new ResizeObserver(() => sizeMap()); mapRO.observe($('map'));
+$('map').addEventListener('click', e => {
+ const ci = e.target.closest('[data-city]'); if (ci) { S.city = ci.dataset.city; drawMap(); renderPanel(); return; }
+ const t = e.target.closest('[data-c]'); if (t) pickCountry(t.dataset.c);
+});
+$('map').addEventListener('keydown', e => { const t = e.target.closest('[data-c]'); if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pickCountry(t.dataset.c); } });
+$('map').addEventListener('pointerover', e => { const t = e.target.closest('.hit'); if (t) $('map').querySelector(`path[data-c="${t.dataset.c}"]`)?.classList.add('hov'); });
+$('map').addEventListener('pointerout', e => { const t = e.target.closest('.hit'); if (t) $('map').querySelector(`path[data-c="${t.dataset.c}"]`)?.classList.remove('hov'); });
+function pickCountry(k) {
+ if (S.c !== k) { S.c = k; S.city = D.countries[k].cities[0].id; S.salary = ''; }
+ drawMap(); renderPanel(); save();
+ if (matchMedia('(max-width:860px)').matches) $('panel').scrollIntoView({block:'start', behavior:matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
+}
+
+// ---------- panel (inputs) ----------
+function tierBlurb(t) {
+ const f = S.fam;
+ const h = t === 'frugal' ? (f === 'single' || f === 'couple' ? 'Room in a shared flat' : 'Smaller flat, budget area') : t === 'optimised' ? 'Own apartment, mid-range area' : (f === 'c2' ? 'Villa in a premium community' : 'Apartment in a premium area');
+ return `${h}. ${t === 'frugal' ? 'Metro, bus and cabs' : t === 'optimised' ? 'Financed sedan' : 'Financed SUV'}.`;
+}
+function renderPanel() {
+ const p = $('panel');
+ p.hidden = !S.c; $('pick').classList.toggle('sel', !!S.c); $('hint').hidden = !!S.c;
+ sizeMap();
+ if (!S.c) { p.innerHTML = ''; return; }
+ const C = ctry();
+ p.innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap"><h3>${esc(C.name)}</h3><button type="button" class="linkbtn" id="allc">Back to the full map</button></div>
+  ${C.cities.length > 1 ? `<div class="f"><span class="lab">City</span><div class="seg" role="group" aria-label="City">${C.cities.map(c => `<button type="button" data-city="${c.id}" aria-pressed="${S.city === c.id}">${esc(c.name)}</button>`).join('')}</div></div>` : `<p style="margin:4px 0 0;color:var(--mute)">${esc(C.cities[0].name)}</p>`}
+  <div class="f"><label for="sal">Monthly salary offered, all allowances included</label><div class="money"><span>${C.cur}</span><input id="sal" type="text" inputmode="numeric" autocomplete="off" placeholder="${small(C.cur) ? '1,500' : '15,000'}" value="${esc(S.salary ? Number(S.salary).toLocaleString('en-US') : '')}"></div></div>
+  <div class="f"><label for="fam">Who's moving</label><select id="fam">${Object.entries(FAMS).map(([k, f]) => `<option value="${k}" ${S.fam === k ? 'selected' : ''}>${f.l}</option>`).join('')}</select></div>
+  <div class="f"><span class="lab">Lifestyle you're after</span><div class="tiers" id="tiers">${TIERS.map(t => `<button type="button" data-tier="${t}" aria-pressed="${S.tier === t}"><b>${TL[t]}</b><small>${tierBlurb(t)}</small></button>`).join('')}</div></div>
+  <button type="button" class="go" id="go">See my month</button><p class="err" id="err" aria-live="polite"></p>`;
+}
+$('panel').addEventListener('click', e => {
+ const t = e.target;
+ const c = t.closest('[data-c]'); if (c) { pickCountry(c.dataset.c); return; }
+ if (t.closest('#allc')) { S.c = null; S.city = null; drawMap(); renderPanel(); save(); return; }
+ const ci = t.closest('[data-city]'); if (ci) { S.city = ci.dataset.city; ci.parentNode.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === ci)); drawMap(); save(); return; }
+ const ti = t.closest('[data-tier]'); if (ti) { S.tier = ti.dataset.tier; ti.parentNode.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === ti)); save(); return; }
+ if (t.closest('#go')) {
+  const v = Number(String(S.salary).replace(/[^\d.]/g, ''));
+  if (!(v > 0)) { $('err').textContent = 'Enter the monthly salary to continue.'; $('sal').focus(); return; }
+  S.view = 2; show(); window.scrollTo(0, 0);
+ }
+});
+$('panel').addEventListener('input', e => {
+ if (e.target.id === 'sal') { const raw = e.target.value.replace(/[^\d.]/g, ''); S.salary = raw; $('err').textContent = ''; save(); }
+ if (e.target.id === 'fam') { S.fam = e.target.value; document.querySelectorAll('#tiers button').forEach(b => b.querySelector('small').textContent = tierBlurb(b.dataset.tier)); save(); }
+});
+$('panel').addEventListener('change', e => { if (e.target.id === 'sal' && S.salary) e.target.value = Number(S.salary).toLocaleString('en-US'); });
+
+// ---------- results ----------
+const SW = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)', 'var(--c5)', 'var(--c6)', 'var(--c3)', 'var(--c5)'];
+const VC = {good:'var(--good)', ok:'var(--ok)', warn:'var(--warn)', bad:'var(--bad)'};
+function renderResult() {
+ const sal = Number(S.salary) || 0;
+ const R = calc(S.c, S.city, S.fam, S.tier, sal), cur = R.cur, v = verdict(R.pct, R.left);
+ $('ctx').textContent = `${R.c.name}, ${R.C.short === R.c.name ? '' : R.C.short + ' · '}${FAMS[S.fam].l} · ${TL[S.tier]} · Salary ${money(sal, cur)} a month`.replace(', ·', ' ·');
+ $('headline').textContent = R.left >= 0 ? `You'd have about ${money(R.left, cur)} left at the end of each month.` : `You'd be about ${money(-R.left, cur)} short every month.`;
+ $('verdict').innerHTML = `<i style="background:${VC[v.k]}">${v.i}</i>${v.l}<small>${R.left >= 0 ? `${Math.round(R.pct)}% of salary left` : v.d}</small>`;
+ const span = Math.max(sal, R.costs), bw = $('sbar').clientWidth || 600, fits = a => a / span * bw > 84;
+ $('sbar').innerHTML = R.L.map((x, i) => `<i style="width:${x.amt / span * 100}%;background:${SW[i]}" class="${i < 2 ? 'dark' : ''}" title="${esc(x.label)}: ${money(x.amt, cur)}"><span>${fits(x.amt) ? esc(x.label.replace(/^Car: .*/, 'Car').replace(/ and .*/, '')) : ''}</span></i>`).join('') + (R.left > 0 ? `<i class="left" style="width:${R.left / span * 100}%;background:${VC[v.k]}" title="Left over: ${money(R.left, cur)}"><span>${fits(R.left) ? 'Left over' : ''}</span></i>` : '');
+ $('sMax').textContent = R.left >= 0 ? `Salary ${money(sal, cur)}` : `Costs ${money(R.costs, cur)}`;
+ $('short').textContent = R.left < 0 ? `Costs run past the salary of ${money(sal, cur)}.` : '';
+ // compare
+ const all = TIERS.map(t => ({t, r:calc(S.c, S.city, S.fam, t, sal)}));
+ const mx = Math.max(1, ...all.map(a => Math.abs(a.r.left)));
+ $('cmp').innerHTML = all.map(({t, r}) => { const vv = verdict(r.pct, r.left); return `<button type="button" data-tier="${t}" aria-pressed="${t === S.tier}"><b>${TL[t]}</b><strong>${money(r.left, cur)}</strong><small><i class="dot" style="width:9px;height:9px;border-radius:50%;background:${VC[vv.k]}"></i>${vv.l}${r.left >= 0 ? ` · ${Math.round(r.pct)}% left` : ''}</small><div class="mini"><i style="width:${Math.max(0, r.left) / mx * 100}%;background:${VC[vv.k]}"></i></div></button>`; }).join('');
+ // lines
+ $('lines').innerHTML = R.L.map((x, i) => `<div class="ln"><span class="sw" style="background:${SW[i]}"></span><div><b>${esc(x.label)}</b><p>${esc(x.desc)}${x.src ? ` · <a href="${esc(x.src[1])}" target="_blank" rel="noopener">source</a>` : ''}</p></div>
+  <div class="amt"><label><span>${cur}</span><input type="text" inputmode="numeric" data-ok="${esc(x.ok)}" value="${Math.round(x.amt).toLocaleString('en-US')}" aria-label="${esc(x.label)} per month"></label>${x.edited ? `<span class="ed">Your figure (ours ${money(x.base, cur)})<button type="button" data-reset="${esc(x.ok)}">reset</button></span>` : ''}</div></div>`).join('');
+ $('tot').innerHTML = `<div>Salary</div><div>${money(sal, cur)}</div><div>Total monthly costs</div><div>− ${money(R.costs, cur).replace('−', '')}</div><div class="big">Left at month end</div><div class="big" style="color:${VC[v.k]}">${money(R.left, cur)}</div>`;
+ // side notes
+ const edited = Object.keys(S.ov).some(k => k.startsWith(S.city + '|'));
+ $('side').innerHTML = `<h4>Not counted here</h4><ul><li>Medical costs and dependents' insurance</li><li>Savings, investments and money sent home</li><li>One-off costs: rent deposit, agent fee, furniture${R.carNote ? `, and the ${esc(R.carNote)}` : ''}</li></ul>
+  <h4>How these figures are made</h4><p>Typical asking rents and living costs for ${esc(R.c.name)}, from published 2026 market reports. Each line links to its source. ${R.c.estimated ? 'Rents here are published as ranges, so the area tiers are our estimates from those ranges.' : ''} Type over any amount to use your own figure${edited ? '; your edits are kept in this browser' : ''}.</p>
+  <p>Figures as of ${fmtDate(D.asOf, {day:'numeric', month:'short', year:'numeric'})}. Reviewed every quarter; next review ${fmtDate(D.nextReview, {month:'short', year:'numeric'})}.</p>`;
+}
+$('cmp').addEventListener('click', e => { const b = e.target.closest('[data-tier]'); if (b) { S.tier = b.dataset.tier; renderResult(); save(); } });
+$('lines').addEventListener('change', e => {
+ const k = e.target.dataset.ok; if (!k) return;
+ const v = Number(e.target.value.replace(/[^\d.]/g, ''));
+ if (e.target.value.trim() === '' ) delete S.ov[k]; else if (isFinite(v)) S.ov[k] = v;
+ renderResult(); save();
+});
+$('lines').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset.ok) e.target.blur(); });
+$('lines').addEventListener('click', e => { const b = e.target.closest('[data-reset]'); if (b) { delete S.ov[b.dataset.reset]; renderResult(); save(); } });
+$('back').addEventListener('click', () => { S.view = 1; show(); });
+
+function show() {
+ const ok = S.view === 2 && S.c && S.city && Number(S.salary) > 0;
+ $('v1').hidden = ok; $('v2').hidden = !ok;
+ if (ok) renderResult(); else { S.view = 1; drawMap(); renderPanel(); }
+ save();
+}
+const KEY = 'expat-gcc-v1';
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+async function boot(d) {
+ try {
+  const [a, b] = await Promise.all([fetch('data.json').then(r => r.json()), fetch('map.json').then(r => r.json())]);
+  D = a; M = b;
+ } catch (e) { $('asof').textContent = 'Couldn’t load the cost data. Reload to try again.'; return; }
+ $('asof').textContent = `Costs as of ${fmtDate(D.asOf, {month:'short', year:'numeric'})}, GCC only`;
+ let st = d && d.view ? d : null;
+ if (!st) { try { st = JSON.parse(localStorage.getItem(KEY)); } catch (e) {} }
+ if (st && typeof st === 'object') S = {...S, ...st, ov:st.ov || {}};
+ if (S.c && !D.countries[S.c]) { S.c = null; S.city = null; }
+ if (S.c && !cityOf()) S.city = ctry().cities[0].id;
+ show();
+ window.claude?.hot?.snapshot?.(() => S);
+}
+const hot = window.claude?.hot;
+hot?.ready ? hot.ready(boot) : boot(hot?.data ?? {});
+}
+</script>
+</body>
+</html>

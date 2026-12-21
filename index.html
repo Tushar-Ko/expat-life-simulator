@@ -82,11 +82,11 @@ select{width:100%;min-height:48px;border-radius:10px;border:1px solid var(--line
 .linkbtn{background:none;border:0;padding:0;color:var(--mute);text-decoration:underline;font-size:14px;min-height:32px}
 /* screen 2 */
 :root{--k-rent:light-dark(#e8553a,#ff7a5c);--k-fee:light-dark(#d9480f,#ff9a5c);--k-util:light-dark(#d99a00,#ffc94d);--k-net:light-dark(#7048e8,#a98bff);--k-groc:light-dark(#2b8a3e,#5fd37a);--k-dine:light-dark(#d6336c,#ff7aa8);--k-move:light-dark(#1c7ed6,#5fb0ff);--k-school:light-dark(#0c8599,#3fd0e0);--k-levy:light-dark(#9c6644,#d9a27c)}
-.rhero{background:var(--sea);color:#f3fbfd;padding-bottom:12px}
-.tabbar{position:sticky;top:0;z-index:5;background:var(--sea);padding:6px max(4vw,16px) 10px}
+.rhero{background:var(--sea);color:#f3fbfd;padding-bottom:clamp(22px,3.5vw,40px)}
+.tabbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px max(4vw,16px) 10px;border-bottom:1px solid var(--line)}
 .res-band{padding-top:clamp(14px,2.5vw,28px);padding-bottom:clamp(22px,3.5vw,40px)}
-.list-band{padding-top:clamp(18px,3vw,32px)}
-.lh{font-size:18px;margin:26px 0 4px}
+.list-band{padding-top:16px}
+.lh{font-size:18px;margin:4px 0 4px}
 .rbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .back{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:transparent;border:1px solid #6fb4c6;color:#e7f6fa;padding:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -94,27 +94,32 @@ select{width:100%;min-height:48px;border-radius:10px;border:1px solid var(--line
 .ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .chip .ico{width:16px;height:16px}
 .chip:nth-child(1) .ico{color:#ff9f7f}.chip:nth-child(2) .ico{color:#ffd166}.chip:nth-child(3) .ico{color:#8ce99a}
-.res{text-align:center}
+.res{text-align:center;margin-top:clamp(18px,3vw,30px)}
+.heq{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:4px clamp(6px,2vw,18px);max-width:720px;margin:8px auto 0;font-variant-numeric:tabular-nums}
+.heq div{display:flex;flex-direction:column;align-items:center;gap:2px}
+.heq small{font-size:14px;color:#cfe9f0;display:flex;align-items:center;gap:5px}
+.heq small .ico{width:15px;height:15px}
+.heq strong{font-weight:500;font-size:clamp(22px,4.4vw,40px);line-height:1.1;white-space:nowrap}
+.heq strong u{text-decoration:none;font-size:.5em;font-weight:400;color:#cfe9f0;margin-right:.25em}
+.heq .l.v-good,.heq .l.v-ok,.heq .l.v-warn,.heq .l.v-bad{background:none}
+.heq .l.v-good{--t:#8ce99a}.heq .l.v-ok{--t:#74c0fc}.heq .l.v-warn{--t:#ffc078}.heq .l.v-bad{--t:#ffb3b3}
+.heq .l small,.heq .l strong,.heq .l strong u{color:var(--t)}
+.heq strong{font-size:clamp(19px,4.4vw,40px)}
+.heq em{font-style:normal;font-size:clamp(20px,3.5vw,32px);color:#cfe9f0;padding-bottom:.15em}
 .res .cap{margin:0;color:#cfe9f0;font-size:15px}
-.num{font-size:clamp(46px,9vw,88px);font-weight:500;line-height:1.05;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-.num small{font-size:.4em;font-weight:400;color:#cfe9f0;margin-right:.3em;vertical-align:.45em}
-.pill{display:inline-flex;align-items:center;gap:8px;margin-top:10px;border-radius:999px;padding:7px 16px 7px 10px;font-weight:500;color:#fff}
+.pill{display:inline-flex;align-items:center;gap:8px;margin-top:14px;border-radius:999px;padding:7px 16px 7px 10px;font-weight:500;color:#fff}
 .pill .ico{width:18px;height:18px;stroke-width:2.4}
 .pill small{font-weight:400;opacity:.9;font-size:14px}
 .v-good{background:#157a4a}.v-ok{background:#2d6db5}.v-warn{background:#b45309}.v-bad{background:#b91c1c}
-.split{margin:10px 2px 0}
-.split .b{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--soft);gap:2px}
+.split{max-width:720px;margin:20px auto 0}
+.split .b{display:flex;height:10px;border-radius:5px;overflow:hidden;background:#0b4a5a;gap:2px}
 .split .b i{display:block;height:100%}
-.split .k{display:flex;justify-content:space-between;font-size:13px;color:#cfe9f0;margin-top:6px;font-variant-numeric:tabular-nums}
-.split .k span{display:flex;align-items:center;gap:6px}
-.split .k i{width:9px;height:9px;border-radius:50%;display:inline-block}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:640px;margin:0 auto;background:#0b4a5a;padding:5px;border-radius:16px}
-.tabs button{border:0;background:transparent;color:#e7f6fa;border-radius:12px;padding:8px 6px;min-height:72px;display:flex;flex-direction:column;align-items:center;gap:2px}
-.tabs button[aria-selected=true]{background:#f3fbfd;color:#13232a}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:640px;margin:0 auto;background:var(--soft);padding:5px;border-radius:16px}
+.tabs button{border:0;background:transparent;color:var(--mute);border-radius:12px;padding:8px 6px;min-height:72px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.14)}
 .tabs b{font-weight:500;font-size:14px;display:flex;align-items:center;gap:6px}
 .tabs b i{width:9px;height:9px;border-radius:50%;display:inline-block}
-.tabs .ico{width:22px;height:22px;stroke-width:2}.tabs [data-tier=frugal] .ico{color:#8ce99a}.tabs [data-tier=optimised] .ico{color:#74c0fc}.tabs [data-tier=lavish] .ico{color:#e599f7}
-.tabs [aria-selected=true] .ico{color:#13232a}.tabs [aria-selected=true][data-tier=frugal] .ico{color:#2b8a3e}.tabs [aria-selected=true][data-tier=optimised] .ico{color:#1c7ed6}.tabs [aria-selected=true][data-tier=lavish] .ico{color:#ae3ec9}
+.tabs .ico{width:22px;height:22px;stroke-width:2}.tabs [data-tier=frugal] .ico{color:var(--k-groc)}.tabs [data-tier=optimised] .ico{color:var(--k-move)}.tabs [data-tier=lavish] .ico{color:light-dark(#ae3ec9,#e599f7)}
 .tabs span{font-size:15px;font-variant-numeric:tabular-nums}
 .wrap.nar{max-width:760px}
 .rows{list-style:none;margin:0;padding:0}
@@ -124,9 +129,10 @@ select{width:100%;min-height:48px;border-radius:10px;border:1px solid var(--line
 .badge{width:44px;height:44px;border-radius:14px;background:var(--soft);display:grid;place-items:center;color:var(--k)}
 .badge .ico{width:22px;height:22px;stroke-width:2}
 .tap b{display:block;font-weight:500;font-size:16px;line-height:1.25}
+.sub{display:block;font-size:13px;color:var(--mute);line-height:1.3;margin-top:1px}
 .tap .ch{width:18px;height:18px;color:var(--mute);transition:transform .15s;transform-origin:center;transform-box:fill-box}
 .tap[aria-expanded=true] .ch{transform:rotate(180deg)}
-.bar{display:flex;align-items:center;gap:8px;margin-top:6px}
+.bar{display:flex;align-items:center;gap:8px;margin-top:5px}
 .bar i{display:block;height:6px;border-radius:3px;background:var(--c3);min-width:3px}
 .bar span{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
 .amt{display:flex;align-items:center;border:1px solid transparent;border-radius:10px;background:var(--soft);padding-left:8px}
@@ -139,14 +145,8 @@ select{width:100%;min-height:48px;border-radius:10px;border:1px solid var(--line
 .more p{margin:0}
 .more a,.more button{color:var(--mute)}
 .more button{background:none;border:0;padding:0;text-decoration:underline;font-size:14px;min-height:32px;color:var(--acc)}
-.eq{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;align-items:center;gap:6px;padding:16px 18px;background:var(--soft);border-radius:14px;font-variant-numeric:tabular-nums;text-align:center}
-.eq div{display:flex;flex-direction:column;align-items:center;gap:2px}
-.eq small{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:4px}
-.eq small .ico{width:15px;height:15px}
-.eq strong{font-weight:500;font-size:clamp(15px,2.6vw,20px)}
-.eq em{font-style:normal;font-size:20px;color:var(--mute)}
-@media(max-width:600px){.tabbar{padding:6px 10px 8px}.tabs{border-radius:14px;padding:4px;gap:4px}.tabs button{min-height:58px;padding:6px 4px}.tabs .ico{width:18px;height:18px}.tabs b{font-size:13px}.tabs span{font-size:14px}.res-band{padding-top:12px;padding-bottom:20px}.num{font-size:52px}.pill{margin-top:6px}.chip{font-size:13px;padding:4px 10px;min-height:32px}.back{width:40px;height:40px}.lh{margin-top:20px}}
-@media(max-width:460px){.rw{grid-template-columns:minmax(0,1fr) 108px}.tap{grid-template-columns:40px minmax(0,1fr) 18px;gap:10px}.badge{width:40px;height:40px}.more{padding-left:50px}.eq{padding:14px 10px}}
+@media(max-width:600px){.tabbar{padding:8px 10px}.tabs{border-radius:14px;padding:4px;gap:4px}.tabs button{min-height:58px;padding:6px 4px}.tabs .ico{width:18px;height:18px}.tabs b{font-size:13px}.tabs span{font-size:14px}.heq small{font-size:13px}.pill{margin-top:6px}.chip{font-size:13px;padding:4px 10px;min-height:32px}.back{width:40px;height:40px}.lh{margin-top:20px}}
+@media(max-width:460px){.rw{grid-template-columns:minmax(0,1fr) 96px}.tap{grid-template-columns:40px minmax(0,1fr) 18px;gap:10px}.badge{width:40px;height:40px}.more{padding-left:50px}}
 details.info{margin-top:20px;border-radius:14px;border:1px solid var(--line)}
 details.info summary{display:flex;align-items:center;gap:10px;padding:12px 16px;min-height:48px;cursor:pointer;color:var(--mute);list-style:none}
 details.info summary::-webkit-details-marker{display:none}
@@ -183,22 +183,17 @@ details.info a{color:inherit}
  <section class="rhero band">
   <div class="wrap">
    <div class="rbar"><button type="button" class="back" id="back" aria-label="Change details"><svg class="ico" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div class="chips" id="chips"></div></div>
-  </div>
- </section>
- <div class="tabbar"><div class="wrap"><div class="tabs" id="tabs" role="tablist" aria-label="Lifestyle"></div></div></div>
- <section class="rhero band res-band" id="panel-res" role="tabpanel">
-  <div class="wrap">
-   <div class="res">
-    <p class="cap" id="cap">Left each month</p>
-    <div class="num" id="num"></div>
+   <div class="res" id="panel-res" role="tabpanel">
+    <p class="cap" id="cap">Every month</p>
+    <div class="heq" id="eq"></div>
+    <div class="split"><div class="b" id="splitb"></div></div>
     <div class="pill" id="pill"></div>
    </div>
   </div>
  </section>
+ <div class="tabbar"><div class="wrap nar"><div class="tabs" id="tabs" role="tablist" aria-label="Lifestyle"></div></div></div>
  <section class="band list-band">
   <div class="wrap nar">
-   <div class="eq" id="eq"></div>
-   <div class="split"><div class="b" id="splitb"></div></div>
    <h3 class="lh">Where it goes</h3>
    <ul class="rows" id="rows"></ul>
    <details class="info" id="info"><summary><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>What's not included, and sources</span><svg class="ico ch" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="in" id="side"></div></details>
@@ -383,21 +378,32 @@ function renderResult() {
  const sal = Number(S.salary) || 0;
  const R = calc(S.c, S.city, S.fam, S.tier, sal), cur = R.cur, v = verdict(R.pct, R.left);
  $('chips').innerHTML = [['pin', R.c.name], ['fam', FAMS[S.fam].l], ['wallet', money(sal, cur)]].map(([i, t]) => `<span class="chip">${ico(i)}${esc(t)}</span>`).join('');
- $('cap').textContent = R.left >= 0 ? 'Left each month' : 'Short each month';
- $('num').innerHTML = `<small>${esc(cur)}</small>${R.left < 0 ? '−' : ''}${Math.round(Math.abs(R.left)).toLocaleString('en-US')}`;
- $('pill').className = `pill v-${v.k}`;
+   $('pill').className = `pill v-${v.k}`;
  $('pill').innerHTML = `${ico(VI[v.k])}${v.l}${R.left >= 0 ? `<small>${Math.round(R.pct)}% of salary</small>` : ''}`;
  const span = Math.max(sal, R.costs);
- $('splitb').innerHTML = `<i style="width:${R.costs / span * 100}%;background:var(--c4)"></i>` + (R.left > 0 ? `<i style="width:${R.left / span * 100}%;background:${VS[v.k]}"></i>` : '');
+ $('splitb').innerHTML = `<i style="width:${R.costs / span * 100}%;background:#cfe9f0"></i>` + (R.left > 0 ? `<i style="width:${R.left / span * 100}%;background:${VS[v.k]}"></i>` : '');
   $('tabs').innerHTML = TIERS.map(t => { const r = calc(S.c, S.city, S.fam, t, sal), vv = verdict(r.pct, r.left); return `<button type="button" role="tab" id="tab-${t}" aria-controls="panel-res" tabindex="${t === S.tier ? 0 : -1}" data-tier="${t}" aria-selected="${t === S.tier}" title="${esc(tierBlurb(t))}">${ico(TI[t])}<b><i style="background:${VS[vv.k]}"></i>${TL[t]}</b><span>${money(r.left, cur)}</span></button>`; }).join('');
+ const F = FAMS[S.fam], ti = TIERS.indexOf(S.tier), hk = home(R.c, S.fam, S.tier)[0], ar = R.c.areas, deps = F.a - 1 + F.k;
+ const HINT = {
+  rent: hk === 'room' ? (S.fam === 'single' ? 'Room in a shared flat' : 'Large room in a shared flat') : hk === 'villa' ? '3–4 bed villa' : `${hk[1]}BR · ${(t => t[0].toUpperCase() + t.slice(1))(ar[hk[0]].split(/ or |, /)[0])}`,
+  fee: `${R.c.housingFee}% of rent`,
+  util: hk === 'room' ? 'Your share of the bills' : 'Power, water and AC',
+  net: `Broadband + ${F.a} phone${F.a > 1 ? 's' : ''}`,
+  groc: ['Local brands', 'Some imported brands', 'Premium stores'][ti],
+  dine: ['Cheap eats now and then', 'Out weekly, cinema, gym', 'Restaurants and brunches'][ti],
+  move: S.tier === 'frugal' ? 'Metro, bus and cabs' : 'Loan, fuel and insurance',
+  school: `${F.k} kid${F.k > 1 ? 's' : ''} · ${['budget Indian', 'mid-range', 'premium intl'][ti]}`,
+  levy: `${cur} ${R.C.levyPerDependent} × ${deps} dependent${deps > 1 ? 's' : ''}`
+ };
  $('rows').innerHTML = R.L.map(x => {
   const icon = x.key === 'move' ? (S.tier === 'frugal' ? 'bus' : 'car') : x.key, name = x.key === 'move' ? (S.tier === 'frugal' ? 'Transport' : S.tier === 'lavish' ? 'Car (SUV)' : 'Car (sedan)') : SHORT[x.key];
   const p = sal > 0 ? x.amt / sal * 100 : 0, open = openRows.has(x.key);
-  return `<li class="row" style="--k:var(--k-${x.key})"><div class="rw"><button type="button" class="tap" data-open="${x.key}" aria-expanded="${open}" aria-controls="more-${x.key}"><span class="badge">${ico(icon)}</span><span><b>${esc(name)}</b><span class="bar"><i style="width:${Math.min(100, p) * .7}%"></i><span>${p < 1 && p > 0 ? '<1' : Math.round(p)}%</span></span></span>${ico('down', 'ico ch')}</button>
+  return `<li class="row" style="--k:var(--k-${x.key})"><div class="rw"><button type="button" class="tap" data-open="${x.key}" aria-expanded="${open}" aria-controls="more-${x.key}"><span class="badge">${ico(icon)}</span><span><b>${esc(name)}</b><span class="sub">${esc(HINT[x.key] || '')}</span><span class="bar"><i style="width:${Math.min(100, p) * .7}%"></i><span>${p < 1 && p > 0 ? '<1' : Math.round(p)}%</span></span></span>${ico('down', 'ico ch')}</button>
   <label class="amt ${x.edited ? 'ed' : ''}">${ico('pen')}<input type="text" inputmode="numeric" data-ok="${esc(x.ok)}" value="${Math.round(x.amt).toLocaleString('en-US')}" aria-label="${esc(name)}, ${esc(cur)} per month"></label></div>
   <div class="more" id="more-${x.key}" ${open ? '' : 'hidden'}><p>${esc(x.desc)}${x.src ? ` · <a href="${esc(x.src[1])}" target="_blank" rel="noopener">source</a>` : ''}${x.edited ? ` · ours was ${money(x.base, cur)} <button type="button" data-reset="${esc(x.ok)}">reset</button>` : ''}</p></div></li>`;
  }).join('');
- $('eq').innerHTML = `<div class="s"><small>${ico('wallet')}Salary</small><strong>${money(sal, cur)}</strong></div><em>−</em><div class="c"><small>${ico('cost')}Costs</small><strong>${money(R.costs, cur)}</strong></div><em>=</em><div class="l"><small>${ico(VI[v.k])}Left</small><strong style="color:${VC[v.k]}">${money(R.left, cur)}</strong></div>`;
+ const n = x => `<u>${esc(cur)}</u>${x < 0 ? '−' : ''}${Math.round(Math.abs(x)).toLocaleString('en-US')}`;
+ $('eq').innerHTML = `<div><small>Salary</small><strong>${n(sal)}</strong></div><em>−</em><div><small>Costs</small><strong>${n(R.costs)}</strong></div><em>=</em><div class="l v-${v.k}"><small>${R.left >= 0 ? 'Potential savings' : 'Shortfall'}</small><strong>${n(Math.abs(R.left))}</strong></div>`;
  const edited = Object.keys(S.ov).some(k => k.startsWith(S.city + '|'));
  $('side').innerHTML = `<h4>Not included</h4><ul><li>Medical costs and dependents' insurance</li><li>Savings, investments and money sent home</li><li>One-off costs: rent deposit, agent fee, furniture${R.carNote ? `, and the ${esc(R.carNote)}` : ''}</li></ul>
   <h4>Where the numbers come from</h4><p>Typical asking rents and living costs for ${esc(R.c.name)}, from published 2026 market reports; tap any row for its source. ${R.c.estimated ? 'Rents here are published as ranges, so the area tiers are our estimates from those ranges.' : ''} Tap an amount to type your own figure${edited ? '; your edits are kept in this browser' : ''}.</p>

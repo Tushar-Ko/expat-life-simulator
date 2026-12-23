@@ -12,6 +12,72 @@
   "fuel": ["YallaMotor, GCC fuel prices December 2026", "https://www.yallamotor.com/news/gcc-fuel-prices-december-2026-56070"],
   "levy": ["Saudi dependent fee guide 2026", "https://hijri-calendars.com/blog/saudi-dependent-fee-guide-2026?lang=en"]
  },
+ "salaries": {
+  "asOf": "2026-12-23",
+  "notes": "Total monthly pay in local currency, basic plus housing and transport allowances, before bonus. pay = [low, typical, high]: low = starting out or a smaller employer, high = senior or a large employer. estimated = our adjustment, not a published figure for that city. Abu Dhabi uses UAE-wide figures (nurse typical is Abu Dhabi's own). Sharjah is about 20% below Dubai; Jeddah and Dammam about 10% below Riyadh. Bahrain and Oman civil engineer and Bahrain project manager figures are published basic pay plus about 25% for allowances.",
+  "roles": [
+   {"id": "dev", "name": "Software developer", "cities": {
+    "dxb": {"pay": [8000, 14000, 35000], "src": ["Parwazio, software engineer pay in the UAE 2026", "https://www.parwazio.com/en/salaries/uae/software-engineer"]},
+    "auh": {"pay": [8000, 14000, 35000], "estimated": true, "src": ["Parwazio, software engineer pay in the UAE 2026", "https://www.parwazio.com/en/salaries/uae/software-engineer"]},
+    "shj": {"pay": [6500, 11000, 28000], "estimated": true, "src": ["Parwazio, software engineer pay in the UAE 2026", "https://www.parwazio.com/en/salaries/uae/software-engineer"]},
+    "ruh": {"pay": [8000, 12000, 28000], "src": ["Parwazio, software engineer pay in Saudi Arabia 2026", "https://www.parwazio.com/en/salaries/saudi-arabia/software-engineer"]},
+    "jed": {"pay": [7000, 11000, 25000], "estimated": true, "src": ["Parwazio, software engineer pay in Saudi Arabia 2026", "https://www.parwazio.com/en/salaries/saudi-arabia/software-engineer"]},
+    "dmm": {"pay": [7000, 11000, 25000], "estimated": true, "src": ["Parwazio, software engineer pay in Saudi Arabia 2026", "https://www.parwazio.com/en/salaries/saudi-arabia/software-engineer"]},
+    "doh": {"pay": [7000, 12000, 26000], "src": ["Parwazio, software engineer pay in Qatar 2026", "https://www.parwazio.com/en/salaries/qatar/software-engineer"]},
+    "kwi": {"pay": [600, 775, 1300], "src": ["Parwazio, software engineer pay in Kuwait 2026", "https://www.parwazio.com/en/salaries/kuwait/software-engineer"]},
+    "bah": {"pay": [600, 800, 2000], "estimated": true, "src": ["Parwazio, software engineer pay in Bahrain 2026", "https://www.parwazio.com/en/salaries/bahrain/software-engineer"]},
+    "mct": {"pay": [500, 850, 1500], "estimated": true, "src": ["Parwazio, software engineer pay in Oman 2026", "https://www.parwazio.com/en/salaries/oman/software-engineer"]}
+   }},
+   {"id": "pm", "name": "Product manager", "cities": {
+    "dxb": {"pay": [16000, 24000, 32000], "src": ["Glassdoor, product manager pay in Dubai 2026", "https://www.glassdoor.co.in/Salaries/dubai-united-arab-emirates-product-manager-salary-SRCH_IL.0,26_IM954_KO27,42.htm"]},
+    "auh": {"pay": [16000, 24000, 32000], "estimated": true, "src": ["Glassdoor, product manager pay in Dubai 2026", "https://www.glassdoor.co.in/Salaries/dubai-united-arab-emirates-product-manager-salary-SRCH_IL.0,26_IM954_KO27,42.htm"]},
+    "shj": {"pay": [13000, 19000, 25500], "estimated": true, "src": ["Glassdoor, product manager pay in Dubai 2026", "https://www.glassdoor.co.in/Salaries/dubai-united-arab-emirates-product-manager-salary-SRCH_IL.0,26_IM954_KO27,42.htm"]},
+    "ruh": {"pay": [13500, 21000, 29000], "src": ["Glassdoor, product manager pay in Riyadh 2026", "https://www.glassdoor.co.in/Salaries/riyadh-saudi-arabia-product-manager-salary-SRCH_IL.0,19_IM1652_KO20,35.htm"]},
+    "jed": {"pay": [12000, 19000, 26000], "estimated": true, "src": ["Glassdoor, product manager pay in Riyadh 2026", "https://www.glassdoor.co.in/Salaries/riyadh-saudi-arabia-product-manager-salary-SRCH_IL.0,19_IM1652_KO20,35.htm"]},
+    "dmm": {"pay": [12000, 19000, 26000], "estimated": true, "src": ["Glassdoor, product manager pay in Riyadh 2026", "https://www.glassdoor.co.in/Salaries/riyadh-saudi-arabia-product-manager-salary-SRCH_IL.0,19_IM1652_KO20,35.htm"]},
+    "doh": {"pay": [13500, 21000, 35500], "src": ["Glassdoor, product manager pay in Doha 2026", "https://www.glassdoor.com/Salaries/doha-product-manager-salary-SRCH_IL.0,4_IC3527223_KO5,20.htm"]},
+    "kwi": {"pay": [900, 1600, 3000], "estimated": true, "src": ["MenaJobs, product manager pay across the GCC", "https://menajobs.me/salary-comparison/product-manager"]},
+    "bah": {"pay": [800, 1350, 2500], "estimated": true, "src": ["MenaJobs, product manager pay in Bahrain 2026", "https://menajobs.me/salary/product-manager/bahrain"]},
+    "mct": {"pay": [850, 1200, 1800], "estimated": true, "src": ["Glassdoor, product manager pay in Oman 2026", "https://www.glassdoor.com/Salaries/oman-product-manager-salary-SRCH_IL.0,4_IN167_KO5,20.htm"]}
+   }},
+   {"id": "civil", "name": "Civil engineer", "cities": {
+    "dxb": {"pay": [5000, 8000, 13000], "src": ["Parwazio, civil engineer pay in the UAE 2026", "https://www.parwazio.com/en/salaries/uae/civil-engineer"]},
+    "auh": {"pay": [5000, 8000, 13000], "estimated": true, "src": ["Parwazio, civil engineer pay in the UAE 2026", "https://www.parwazio.com/en/salaries/uae/civil-engineer"]},
+    "shj": {"pay": [4000, 6500, 10500], "estimated": true, "src": ["Parwazio, civil engineer pay in the UAE 2026", "https://www.parwazio.com/en/salaries/uae/civil-engineer"]},
+    "ruh": {"pay": [6000, 9000, 13000], "src": ["Parwazio, civil engineer pay in Saudi Arabia 2026", "https://www.parwazio.com/en/salaries/saudi-arabia/civil-engineer"]},
+    "jed": {"pay": [5500, 8000, 11500], "estimated": true, "src": ["Parwazio, civil engineer pay in Saudi Arabia 2026", "https://www.parwazio.com/en/salaries/saudi-arabia/civil-engineer"]},
+    "dmm": {"pay": [5500, 8000, 11500], "estimated": true, "src": ["Parwazio, civil engineer pay in Saudi Arabia 2026", "https://www.parwazio.com/en/salaries/saudi-arabia/civil-engineer"]},
+    "doh": {"pay": [6000, 10000, 15000], "src": ["Parwazio, civil engineer pay in Qatar 2026", "https://www.parwazio.com/en/salaries/qatar/civil-engineer"]},
+    "kwi": {"pay": [500, 680, 1000], "src": ["Parwazio, civil engineer pay in Kuwait 2026", "https://www.parwazio.com/en/salaries/kuwait/civil-engineer"]},
+    "bah": {"pay": [400, 640, 1000], "estimated": true, "src": ["Parwazio, civil engineer pay in Bahrain 2026", "https://www.parwazio.com/en/salaries/bahrain/civil-engineer"]},
+    "mct": {"pay": [400, 575, 950], "estimated": true, "src": ["Parwazio, civil engineer pay in Oman 2026", "https://www.parwazio.com/en/salaries/oman/civil-engineer"]}
+   }},
+   {"id": "nurse", "name": "Nurse", "cities": {
+    "dxb": {"pay": [4000, 7000, 11000], "src": ["Parwazio, nurse pay in the UAE 2026", "https://www.parwazio.com/en/salaries/uae/nurse"]},
+    "auh": {"pay": [5000, 11000, 13000], "estimated": true, "src": ["Parwazio, nurse pay in the UAE 2026", "https://www.parwazio.com/en/salaries/uae/nurse"]},
+    "shj": {"pay": [3200, 5600, 8800], "estimated": true, "src": ["Parwazio, nurse pay in the UAE 2026", "https://www.parwazio.com/en/salaries/uae/nurse"]},
+    "ruh": {"pay": [4000, 6400, 9000], "src": ["Parwazio, nurse pay in Saudi Arabia 2026", "https://www.parwazio.com/en/salaries/saudi-arabia/nurse"]},
+    "jed": {"pay": [3600, 5800, 8100], "estimated": true, "src": ["Parwazio, nurse pay in Saudi Arabia 2026", "https://www.parwazio.com/en/salaries/saudi-arabia/nurse"]},
+    "dmm": {"pay": [3600, 5800, 8100], "estimated": true, "src": ["Parwazio, nurse pay in Saudi Arabia 2026", "https://www.parwazio.com/en/salaries/saudi-arabia/nurse"]},
+    "doh": {"pay": [6000, 8000, 14000], "src": ["Parwazio, nurse pay in Qatar 2026", "https://www.parwazio.com/en/salaries/qatar/nurse"]},
+    "kwi": {"pay": [405, 625, 1040], "src": ["Prometric Medical, Gulf nurse pay by experience 2026", "https://www.prometricmedical.com/blog/staff-nurse-salary-in-gulf-per-month-2026-dubai-saudi-qatar-kuwait-by-experience"]},
+    "bah": {"pay": [360, 600, 1040], "src": ["Prometric Medical, Gulf nurse pay by experience 2026", "https://www.prometricmedical.com/blog/staff-nurse-salary-in-gulf-per-month-2026-dubai-saudi-qatar-kuwait-by-experience"]},
+    "mct": {"pay": [360, 600, 1040], "src": ["Prometric Medical, Gulf nurse pay by experience 2026", "https://www.prometricmedical.com/blog/staff-nurse-salary-in-gulf-per-month-2026-dubai-saudi-qatar-kuwait-by-experience"]}
+   }},
+   {"id": "proj", "name": "Project manager", "cities": {
+    "dxb": {"pay": [8000, 17000, 37500], "src": ["GulfTalent, project manager pay in the UAE", "https://www.gulftalent.com/UAE/salaries/project-manager"]},
+    "auh": {"pay": [8000, 17000, 37500], "estimated": true, "src": ["GulfTalent, project manager pay in the UAE", "https://www.gulftalent.com/UAE/salaries/project-manager"]},
+    "shj": {"pay": [6500, 13500, 30000], "estimated": true, "src": ["GulfTalent, project manager pay in the UAE", "https://www.gulftalent.com/UAE/salaries/project-manager"]},
+    "ruh": {"pay": [8000, 18000, 35500], "src": ["GulfTalent, project manager pay in Riyadh", "https://www.gulftalent.com/saudi-arabia/salaries/riyadh/project-manager"]},
+    "jed": {"pay": [7000, 16000, 32000], "estimated": true, "src": ["GulfTalent, project manager pay in Saudi Arabia", "https://www.gulftalent.com/saudi-arabia/salaries/project-manager"]},
+    "dmm": {"pay": [7000, 16000, 32000], "estimated": true, "src": ["GulfTalent, project manager pay in Saudi Arabia", "https://www.gulftalent.com/saudi-arabia/salaries/project-manager"]},
+    "doh": {"pay": [6000, 15000, 30000], "src": ["GulfTalent, project manager pay in Qatar", "https://www.gulftalent.com/qatar/salaries/project-manager"]},
+    "kwi": {"pay": [800, 1500, 3000], "estimated": true, "src": ["Glassdoor, project manager pay in Kuwait 2026", "https://www.glassdoor.com/Salaries/kuwait-project-manager-salary-SRCH_IL.0,6_IN137_KO7,22.htm"]},
+    "bah": {"pay": [700, 1250, 2700], "estimated": true, "src": ["PayScale, project manager base pay in Bahrain 2026, allowances added", "https://www.payscale.com/research/BH/Job=Project_Manager%2C_(Unspecified_Type_%2F_General)/Salary"]},
+    "mct": {"pay": [1000, 1400, 2000], "estimated": true, "src": ["Glassdoor, project manager pay in Oman 2026", "https://www.glassdoor.com/Salaries/oman-project-manager-salary-SRCH_IL.0,4_IN167_KO5,20.htm"]}
+   }}
+  ]
+ },
  "countries": {
   "ae": {
    "name": "United Arab Emirates", "short": "UAE", "cur": "AED", "fuel": 3.16, "levyPerDependent": 0,

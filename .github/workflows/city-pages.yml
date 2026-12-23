@@ -1,0 +1,33 @@
+# Rebuilds the city pages whenever the costs or the simulator change on main.
+name: Update city pages
+on:
+  push:
+    branches: [main]
+    paths: [data.json, index.html, "tools/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: city-pages
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: node tools/build-pages.mjs
+      - name: Save the pages if they changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A cost-of-living sitemap.xml
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update city pages from the latest costs"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # A push made by a workflow does not redeploy GitHub Pages by itself, so ask for it.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

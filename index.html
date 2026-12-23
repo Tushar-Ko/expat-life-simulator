@@ -3,9 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Expat life simulator</title>
+<title>Expat life simulator: is your Gulf salary enough?</title>
 <meta name="claude:search" content="A Gulf relocation reality check. Pick a GCC country on a map, choose a city, enter the monthly salary offered, family size and a frugal, optimised or lavish lifestyle, and see the month-end leftover as one big number with a coloured verdict, each cost as an icon row with a bar for its share of salary, and frugal, optimised and lavish compared side by side. Teal sea and sand map look; a cost of living calculator and salary affordability check for expats.">
 <meta name="description" content="Pick a GCC country, enter the salary you have been offered, your family size and lifestyle, and see rent, transport, living costs and school fees taken off to show what is realistically left each month.">
+<link rel="canonical" href="https://expatlifesimulator.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Expat life simulator">
+<meta property="og:title" content="Expat life simulator: is your Gulf salary enough?">
+<meta property="og:description" content="Enter a salary offer for Dubai, Riyadh, Doha, Muscat or another Gulf city and see what is left each month after rent, transport, living costs and school fees.">
+<meta property="og:url" content="https://expatlifesimulator.com/">
+<meta property="og:image" content="https://expatlifesimulator.com/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Expat life simulator","url":"https://expatlifesimulator.com/"},{"@type":"WebApplication","name":"Expat life simulator","url":"https://expatlifesimulator.com/","applicationCategory":"FinanceApplication","operatingSystem":"Any","description":"Shows what is left of a monthly salary in ten Gulf cities after rent, transport, living costs and school fees.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,7 +44,7 @@ button{cursor:pointer}
 .top span{font-size:13px;color:#a9d3de}
 /* screen 1 */
 .hero{background:var(--sea);color:#f3fbfd}
-.hero h2{font-size:clamp(30px,4.4vw,50px)}
+.hero h1{font-size:clamp(30px,4.4vw,50px)}
 .hero .lead{margin:10px 0 0;color:#cfe9f0}
 .pick{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start;margin-top:20px}
 .pick.sel{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
@@ -80,6 +91,10 @@ select{width:100%;min-height:48px;border-radius:10px;border:1px solid var(--line
 .go:disabled{opacity:.5;cursor:default}
 .err{color:var(--bad);font-size:14px;margin:8px 0 0;min-height:1.2em}
 .linkbtn{background:none;border:0;padding:0;color:var(--mute);text-decoration:underline;font-size:14px;min-height:32px}
+.cities{padding-top:0;background:var(--sea);color:#cfe9f0;font-size:14px}
+.cities p{margin:0 0 4px}
+.cities ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 18px}
+.cities a{display:inline-block;padding:8px 0;color:#f3fbfd}
 /* screen 2 */
 :root{--k-rent:light-dark(#e8553a,#ff7a5c);--k-fee:light-dark(#d9480f,#ff9a5c);--k-util:light-dark(#d99a00,#ffc94d);--k-net:light-dark(#7048e8,#a98bff);--k-groc:light-dark(#2b8a3e,#5fd37a);--k-dine:light-dark(#d6336c,#ff7aa8);--k-move:light-dark(#1c7ed6,#5fb0ff);--k-school:light-dark(#0c8599,#3fd0e0);--k-levy:light-dark(#9c6644,#d9a27c)}
 .rhero{background:var(--sea);color:#f3fbfd;padding-bottom:clamp(22px,3.5vw,40px)}
@@ -171,7 +186,7 @@ body:has(#v1:not([hidden])){background:var(--sea)}
 <div id="v1">
  <section class="hero band">
   <div class="wrap">
-   <h2>Can you live well on the salary you've been offered?</h2>
+   <h1>Can you live well on the salary you've been offered?</h1>
    <p class="lead">Tap a Gulf country on the map, tell us the offer and how you want to live, and see what's realistically left at the end of each month.</p>
    <div class="pick" id="pick">
     <div><svg id="map" viewBox="0 0 1000 760" role="img" aria-label="Map of the six GCC countries. Select a country to begin."></svg><p class="hint" id="hint">Tap a country to start</p></div>
@@ -179,6 +194,7 @@ body:has(#v1:not([hidden])){background:var(--sea)}
    </div>
   </div>
  </section>
+ <nav class="cities band" aria-label="Cost of living by city"><div class="wrap"><p>Cost of living by city</p><ul><li><a href="/cost-of-living/dubai/">Dubai</a></li><li><a href="/cost-of-living/abu-dhabi/">Abu Dhabi</a></li><li><a href="/cost-of-living/sharjah/">Sharjah</a></li><li><a href="/cost-of-living/riyadh/">Riyadh</a></li><li><a href="/cost-of-living/jeddah/">Jeddah</a></li><li><a href="/cost-of-living/dammam-khobar/">Dammam / Khobar</a></li><li><a href="/cost-of-living/doha/">Doha</a></li><li><a href="/cost-of-living/kuwait-city/">Kuwait City</a></li><li><a href="/cost-of-living/manama/">Manama</a></li><li><a href="/cost-of-living/muscat/">Muscat</a></li><li><a href="/cost-of-living/">Compare all cities</a></li></ul></div></nav>
 </div>
 
 <div id="v2" hidden>
@@ -446,6 +462,9 @@ async function boot(d) {
  let st = d && d.view ? d : null;
  if (!st) { try { st = JSON.parse(localStorage.getItem(KEY)); } catch (e) {} }
  if (st && typeof st === 'object') S = {...S, ...st, ov:st.ov || {}};
+ // A link from a city page, such as /?city=mct, opens the form with that city chosen.
+ const linked = new URLSearchParams(location.search).get('city'), at = linked && ORDER.find(k => D.countries[k].cities.some(c => c.id === linked));
+ if (at) { if (S.c !== at) S.salary = ''; S.c = at; S.city = linked; S.view = 1; history.replaceState(null, '', location.pathname); }
  if (S.c && !D.countries[S.c]) { S.c = null; S.city = null; }
  if (S.c && !cityOf()) S.city = ctry().cities[0].id;
  show();

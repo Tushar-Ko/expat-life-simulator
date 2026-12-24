@@ -80,6 +80,14 @@ select{width:100%;min-height:48px;border-radius:10px;border:1px solid var(--line
 .go:disabled{opacity:.5;cursor:default}
 .err{color:var(--bad);font-size:14px;margin:8px 0 0;min-height:1.2em}
 .linkbtn{background:none;border:0;padding:0;color:var(--mute);text-decoration:underline;font-size:14px;min-height:32px}
+.roles{margin-top:10px}
+.roles .seg{margin-top:4px}
+.pay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.pay button{min-height:52px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:6px 8px;font-variant-numeric:tabular-nums;font-size:15px}
+.pay button small{display:block;font-size:13px;color:var(--mute);line-height:1.3}
+.pay button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.roles p{margin:8px 0 0;font-size:13px;color:var(--mute);line-height:1.45}
+.roles p a{color:inherit}
 /* screen 2 */
 :root{--k-rent:light-dark(#e8553a,#ff7a5c);--k-fee:light-dark(#d9480f,#ff9a5c);--k-util:light-dark(#d99a00,#ffc94d);--k-net:light-dark(#7048e8,#a98bff);--k-groc:light-dark(#2b8a3e,#5fd37a);--k-dine:light-dark(#d6336c,#ff7aa8);--k-move:light-dark(#1c7ed6,#5fb0ff);--k-school:light-dark(#0c8599,#3fd0e0);--k-levy:light-dark(#9c6644,#d9a27c)}
 .rhero{background:var(--sea);color:#f3fbfd;padding-bottom:clamp(22px,3.5vw,40px)}
@@ -212,7 +220,7 @@ const TIERS = ['frugal', 'optimised', 'lavish'];
 const TL = {frugal:'Frugal', optimised:'Optimised', lavish:'Lavish'};
 const ORDER = ['kw', 'sa', 'bh', 'qa', 'ae', 'om'];
 let D = null, M = null;
-let S = {view:1, c:null, city:null, salary:'', fam:'single', tier:'optimised', ov:{}};
+let S = {view:1, c:null, city:null, salary:'', fam:'single', tier:'optimised', ov:{}, role:null, lvl:null};
 
 const small = cur => ['KWD','BHD','OMR'].includes(cur);
 const rnd = (v, cur) => small(cur) ? Math.round(v) : Math.round(v / 10) * 10;
@@ -266,6 +274,30 @@ function verdict(p, left) {
  return {k:'good', l:'Comfortable', d:'25% or more of salary left', i:'✓'};
 }
 
+// ---------- pay by job role ----------
+const LVL = ['Low', 'Typical', 'High'];
+let rolesOpen = false;
+const roleOf = () => D.salaries?.roles.find(r => r.id === S.role);
+const payOf = () => roleOf()?.cities[S.city];
+// S.lvl is the pay level the salary was filled from; null once someone types their own figure
+function fillPay() { const p = payOf(); if (p && S.lvl != null) S.salary = String(p.pay[S.lvl]); }
+function rolesHtml() {
+ if (!D.salaries) return '';
+ if (!rolesOpen && !S.role) return '<button type="button" class="linkbtn" id="roleopen">Don\'t have an offer yet? Pick a role</button>';
+ const p = payOf();
+ return `<span class="lab" style="font-size:14px;color:var(--mute)">No offer yet? Pick a role to fill in typical pay</span>
+  <div class="seg" role="group" aria-label="Job role">${D.salaries.roles.map(r => `<button type="button" data-role="${r.id}" aria-pressed="${S.role === r.id}">${esc(r.name)}</button>`).join('')}</div>` + (p ? `
+  <div class="pay" role="group" aria-label="Pay level">${LVL.map((l, i) => `<button type="button" data-lvl="${i}" aria-pressed="${S.lvl === i}"><small>${l}</small>${p.pay[i].toLocaleString('en-US')}</button>`).join('')}</div>
+  <p>${p.estimated ? 'Our estimate' : 'Based on published pay'} for ${esc(cityOf().name)}${p.local ? ', using local market knowledge' : ''}, housing and transport allowances included. Low is starting out, high is senior or a large employer.${p.src ? ` <a href="${esc(p.src[1])}" target="_blank" rel="noopener">Source</a>` : ''}</p>` : '');
+}
+function renderRoles() {
+ const b = $('roles'); if (!b) return;
+ const a = document.activeElement, k = b.contains(a) ? (a.dataset.role ? `[data-role="${a.dataset.role}"]` : a.dataset.lvl ? `[data-lvl="${a.dataset.lvl}"]` : '[data-role]') : null;
+ b.innerHTML = rolesHtml();
+ if (k) b.querySelector(k)?.focus();
+}
+function showPay() { fillPay(); $('sal').value = S.salary ? Number(S.salary).toLocaleString('en-US') : ''; $('err').textContent = ''; renderRoles(); save(); }
+
 // ---------- map ----------
 const LABELS = {sa:[395,335,'Saudi Arabia',0], ae:[705,338,'UAE',0], om:[820,470,'Oman',0], qa:[668,232,'Qatar',1,[624,262]], bh:[596,178,'Bahrain',1,[588,230]], kw:[540,88,'Kuwait',1,[492,95]]};
 function drawMap() {
@@ -298,14 +330,14 @@ function sizeMap(w) {
 }
 const mapRO = new ResizeObserver(() => sizeMap()); mapRO.observe($('map'));
 $('map').addEventListener('click', e => {
- const ci = e.target.closest('[data-city]'); if (ci) { S.city = ci.dataset.city; drawMap(); renderPanel(); return; }
+ const ci = e.target.closest('[data-city]'); if (ci) { S.city = ci.dataset.city; fillPay(); drawMap(); renderPanel(); save(); return; }
  const t = e.target.closest('[data-c]'); if (t) pickCountry(t.dataset.c);
 });
 $('map').addEventListener('keydown', e => { const t = e.target.closest('[data-c]'); if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pickCountry(t.dataset.c); } });
 $('map').addEventListener('pointerover', e => { const t = e.target.closest('.hit'); if (t) $('map').querySelector(`path[data-c="${t.dataset.c}"]`)?.classList.add('hov'); });
 $('map').addEventListener('pointerout', e => { const t = e.target.closest('.hit'); if (t) $('map').querySelector(`path[data-c="${t.dataset.c}"]`)?.classList.remove('hov'); });
 function pickCountry(k) {
- if (S.c !== k) { S.c = k; S.city = D.countries[k].cities[0].id; S.salary = ''; }
+ if (S.c !== k) { S.c = k; S.city = D.countries[k].cities[0].id; S.salary = ''; if (S.role) { S.lvl ??= 1; fillPay(); } }
  drawMap(); renderPanel(); save();
  if (matchMedia('(max-width:860px)').matches) $('panel').scrollIntoView({block:'start', behavior:matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
 }
@@ -324,7 +356,7 @@ function renderPanel() {
  const C = ctry();
  p.innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap"><h3>${esc(C.name)}</h3><button type="button" class="linkbtn" id="allc">Back to the full map</button></div>
   ${C.cities.length > 1 ? `<div class="f"><span class="lab">City</span><div class="seg" role="group" aria-label="City">${C.cities.map(c => `<button type="button" data-city="${c.id}" aria-pressed="${S.city === c.id}">${esc(c.name)}</button>`).join('')}</div></div>` : `<p style="margin:4px 0 0;color:var(--mute)">${esc(C.cities[0].name)}</p>`}
-  <div class="f"><label for="sal">Monthly salary offered, all allowances included</label><div class="money"><span>${C.cur}</span><input id="sal" type="text" inputmode="numeric" autocomplete="off" placeholder="${small(C.cur) ? '1,500' : '15,000'}" value="${esc(S.salary ? Number(S.salary).toLocaleString('en-US') : '')}"></div></div>
+  <div class="f"><label for="sal">Monthly salary offered, all allowances included</label><div class="money"><span>${C.cur}</span><input id="sal" type="text" inputmode="numeric" autocomplete="off" placeholder="${small(C.cur) ? '1,500' : '15,000'}" value="${esc(S.salary ? Number(S.salary).toLocaleString('en-US') : '')}"></div><div class="roles" id="roles">${rolesHtml()}</div></div>
   <div class="f"><label for="fam">Who's moving</label><select id="fam">${Object.entries(FAMS).map(([k, f]) => `<option value="${k}" ${S.fam === k ? 'selected' : ''}>${f.l}</option>`).join('')}</select></div>
   <div class="f"><span class="lab">Lifestyle you're after</span><div class="tiers" id="tiers">${TIERS.map(t => `<button type="button" data-tier="${t}" aria-pressed="${S.tier === t}"><b>${TL[t]}</b><small>${tierBlurb(t)}</small></button>`).join('')}</div></div>
   <button type="button" class="go" id="go">See my month</button><p class="err" id="err" aria-live="polite"></p>`;
@@ -333,7 +365,10 @@ $('panel').addEventListener('click', e => {
  const t = e.target;
  const c = t.closest('[data-c]'); if (c) { pickCountry(c.dataset.c); return; }
  if (t.closest('#allc')) { S.c = null; S.city = null; drawMap(); renderPanel(); save(); return; }
- const ci = t.closest('[data-city]'); if (ci) { S.city = ci.dataset.city; ci.parentNode.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === ci)); drawMap(); save(); return; }
+ const ci = t.closest('[data-city]'); if (ci) { S.city = ci.dataset.city; ci.parentNode.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === ci)); drawMap(); showPay(); return; }
+ if (t.closest('#roleopen')) { rolesOpen = true; renderRoles(); return; }
+ const ro = t.closest('[data-role]'); if (ro) { S.role = ro.dataset.role; S.lvl = 1; showPay(); return; }
+ const lv = t.closest('[data-lvl]'); if (lv) { S.lvl = Number(lv.dataset.lvl); showPay(); return; }
  const ti = t.closest('[data-tier]'); if (ti) { S.tier = ti.dataset.tier; ti.parentNode.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === ti)); save(); return; }
  if (t.closest('#go')) {
   const v = Number(String(S.salary).replace(/[^\d.]/g, ''));
@@ -342,7 +377,7 @@ $('panel').addEventListener('click', e => {
  }
 });
 $('panel').addEventListener('input', e => {
- if (e.target.id === 'sal') { const raw = e.target.value.replace(/[^\d.]/g, ''); S.salary = raw; $('err').textContent = ''; save(); }
+ if (e.target.id === 'sal') { const raw = e.target.value.replace(/[^\d.]/g, ''); S.salary = raw; $('err').textContent = ''; if (S.lvl != null) { S.lvl = null; renderRoles(); } save(); }
  if (e.target.id === 'fam') { S.fam = e.target.value; document.querySelectorAll('#tiers button').forEach(b => b.querySelector('small').textContent = tierBlurb(b.dataset.tier)); save(); }
 });
 $('panel').addEventListener('change', e => { if (e.target.id === 'sal' && S.salary) e.target.value = Number(S.salary).toLocaleString('en-US'); });
@@ -379,7 +414,7 @@ const TI = {frugal:'leaf', optimised:'car', lavish:'gem'};
 function renderResult() {
  const sal = Number(S.salary) || 0;
  const R = calc(S.c, S.city, S.fam, S.tier, sal), cur = R.cur, v = verdict(R.pct, R.left);
- $('chips').innerHTML = [['pin', R.c.name], ['fam', FAMS[S.fam].l], ['wallet', money(sal, cur)]].map(([i, t]) => `<span class="chip">${ico(i)}${esc(t)}</span>`).join('');
+ $('chips').innerHTML = [['pin', R.c.name], ['fam', FAMS[S.fam].l], ['wallet', money(sal, cur) + (S.lvl != null && roleOf() ? ` · ${roleOf().name}, ${LVL[S.lvl].toLowerCase()}` : '')]].map(([i, t]) => `<span class="chip">${ico(i)}${esc(t)}</span>`).join('');
    $('pill').className = `pill v-${v.k}`;
  $('pill').innerHTML = `${ico(VI[v.k])}${v.l}${R.left >= 0 ? `<small>${Math.round(R.pct)}% of salary</small>` : ''}`;
  const span = Math.max(sal, R.costs);
@@ -448,6 +483,7 @@ async function boot(d) {
  if (st && typeof st === 'object') S = {...S, ...st, ov:st.ov || {}};
  if (S.c && !D.countries[S.c]) { S.c = null; S.city = null; }
  if (S.c && !cityOf()) S.city = ctry().cities[0].id;
+ if (!payOf()) S.role = S.lvl = null;
  show();
  window.claude?.hot?.snapshot?.(() => S);
 }

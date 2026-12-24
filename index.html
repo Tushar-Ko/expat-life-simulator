@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Expat life simulator: is your Gulf salary enough?</title>
-<meta name="claude:search" content="A Gulf relocation reality check. Pick a GCC country on a map, choose a city, enter the monthly salary offered, family size and a frugal, optimised or lavish lifestyle, and see the month-end leftover as one big number with a coloured verdict, each cost as an icon row with a bar for its share of salary, and frugal, optimised and lavish compared side by side. Teal sea and sand map look; a cost of living calculator and salary affordability check for expats.">
+<meta name="claude:search" content="A Gulf relocation reality check. Pick a GCC country on a map, choose a city, enter the monthly salary offered, family size and a frugal, optimised or lavish lifestyle, and see the month-end leftover as one big number with a coloured verdict, each cost as an icon row with a bar for its share of salary, and frugal, optimised and lavish compared side by side. A share button makes a link that opens the same scenario, with or without the salary. Teal sea and sand map look; a cost of living calculator and salary affordability check for expats.">
 <meta name="description" content="Pick a GCC country, enter the salary you have been offered, your family size and lifestyle, and see rent, transport, living costs and school fees taken off to show what is realistically left each month.">
 <link rel="canonical" href="https://expatlifesimulator.com/">
 <meta property="og:type" content="website">
@@ -95,6 +95,14 @@ select{width:100%;min-height:48px;border-radius:10px;border:1px solid var(--line
 .cities p{margin:0 0 4px}
 .cities ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 18px}
 .cities a{display:inline-block;padding:8px 0;color:#f3fbfd}
+.roles{margin-top:10px}
+.roles .seg{margin-top:4px}
+.pay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.pay button{min-height:52px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:6px 8px;font-variant-numeric:tabular-nums;font-size:15px}
+.pay button small{display:block;font-size:13px;color:var(--mute);line-height:1.3}
+.pay button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.roles p{margin:8px 0 0;font-size:13px;color:var(--mute);line-height:1.45}
+.roles p a{color:inherit}
 /* screen 2 */
 :root{--k-rent:light-dark(#e8553a,#ff7a5c);--k-fee:light-dark(#d9480f,#ff9a5c);--k-util:light-dark(#d99a00,#ffc94d);--k-net:light-dark(#7048e8,#a98bff);--k-groc:light-dark(#2b8a3e,#5fd37a);--k-dine:light-dark(#d6336c,#ff7aa8);--k-move:light-dark(#1c7ed6,#5fb0ff);--k-school:light-dark(#0c8599,#3fd0e0);--k-levy:light-dark(#9c6644,#d9a27c)}
 .rhero{background:var(--sea);color:#f3fbfd;padding-bottom:clamp(22px,3.5vw,40px)}
@@ -126,6 +134,30 @@ select{width:100%;min-height:48px;border-radius:10px;border:1px solid var(--line
 .pill .ico{width:18px;height:18px;stroke-width:2.4}
 .pill small{font-weight:400;opacity:.9;font-size:14px}
 .v-good{background:#157a4a}.v-ok{background:#2d6db5}.v-warn{background:#b45309}.v-bad{background:#b91c1c}
+.act{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:14px}
+.act .pill{margin-top:0;min-height:44px}
+.share{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:7px 16px 7px 12px;border-radius:999px;border:1px solid #6fb4c6;background:transparent;color:#e7f6fa;font-weight:500}
+.share .ico{width:18px;height:18px}
+.from{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px;margin-bottom:12px;color:#cfe9f0;font-size:15px}
+.from button{background:none;border:0;padding:0;min-height:44px;color:#fff;text-decoration:underline}
+.pnote{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:15px}
+#sh{width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:0;border-radius:16px;padding:20px;background:var(--bg);color:var(--ink)}
+#sh::backdrop{background:rgba(5,20,26,.6)}
+.shh{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.shh h2{font-size:22px}
+.shh button{display:grid;place-items:center;width:44px;height:44px;margin:-8px -8px -8px 0;border:0;border-radius:50%;background:none;color:var(--mute)}
+#shwhat{margin:10px 0 14px;color:var(--mute);font-size:15px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.sw small{display:block;color:var(--mute);font-size:14px}
+.sw input{appearance:none;flex:none;width:46px;height:28px;margin:0;border-radius:14px;background:var(--c3);position:relative;cursor:pointer;transition:background .15s}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}
+.sw input:checked{background:var(--accfill)}.sw input:checked::after{left:21px}
+#shnote{margin:10px 0 14px;font-size:15px}
+#shurl{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--mute);padding:8px 12px;font-size:16px;text-overflow:ellipsis}
+.shb{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-top:12px}
+.shb button{min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:500}
+.shb button:not([hidden]):first-child,.shb [hidden]+button{background:var(--accfill);border-color:var(--accfill);color:#fff}
+#shmsg{margin:10px 0 0;min-height:1.5em;font-size:14px;color:var(--mute)}
 .split{max-width:720px;margin:20px auto 0}
 .split .b{display:flex;height:10px;border-radius:5px;overflow:hidden;background:#0b4a5a;gap:2px}
 .split .b i{display:block;height:100%}
@@ -160,7 +192,7 @@ select{width:100%;min-height:48px;border-radius:10px;border:1px solid var(--line
 .more p{margin:0}
 .more a,.more button{color:var(--mute)}
 .more button{background:none;border:0;padding:0;text-decoration:underline;font-size:14px;min-height:32px;color:var(--acc)}
-@media(max-width:600px){.tabbar{padding:8px 10px}.tabs{border-radius:14px;padding:4px;gap:4px}.tabs button{min-height:58px;padding:6px 4px}.tabs .ico{width:18px;height:18px}.tabs b{font-size:13px}.tabs span{font-size:14px}.heq small{font-size:13px}.pill{margin-top:6px}.chip{font-size:13px;padding:4px 10px;min-height:32px}.back{width:40px;height:40px}.lh{margin-top:20px}}
+@media(max-width:600px){.tabbar{padding:8px 10px}.tabs{border-radius:14px;padding:4px;gap:4px}.tabs button{min-height:58px;padding:6px 4px}.tabs .ico{width:18px;height:18px}.tabs b{font-size:13px}.tabs span{font-size:14px}.heq small{font-size:13px}.act{margin-top:10px}.chip{font-size:13px;padding:4px 10px;min-height:32px}.back{width:40px;height:40px}.lh{margin-top:20px}}
 @media(max-width:460px){.rw{grid-template-columns:minmax(0,1fr) 96px}.tap{grid-template-columns:40px minmax(0,1fr) 18px;gap:10px}.badge{width:40px;height:40px}.more{padding-left:50px}}
 details.info{margin-top:20px;border-radius:14px;border:1px solid var(--line)}
 details.info summary{display:flex;align-items:center;gap:10px;padding:12px 16px;min-height:48px;cursor:pointer;color:var(--mute);list-style:none}
@@ -200,12 +232,13 @@ body:has(#v1:not([hidden])){background:var(--sea)}
 <div id="v2" hidden>
  <section class="rhero band">
   <div class="wrap">
+   <div class="from" id="from" hidden><span>You're looking at a result someone shared</span><button type="button" id="own">Start my own</button></div>
    <div class="rbar"><button type="button" class="back" id="back" aria-label="Change details"><svg class="ico" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div class="chips" id="chips"></div></div>
    <div class="res" id="panel-res" role="tabpanel">
     <p class="cap" id="cap">Every month</p>
     <div class="heq" id="eq"></div>
     <div class="split"><div class="b" id="splitb"></div></div>
-    <div class="pill" id="pill"></div>
+    <div class="act"><div class="pill" id="pill"></div><button type="button" class="share" id="share" aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Share</button></div>
    </div>
   </div>
  </section>
@@ -219,8 +252,30 @@ body:has(#v1:not([hidden])){background:var(--sea)}
  </section>
 </div>
 
+<dialog id="sh" aria-labelledby="sht">
+ <div class="shh"><h2 id="sht">Share my result</h2><button type="button" id="shx" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <p id="shwhat"></p>
+ <label class="sw"><span>Include my salary<small id="shsal"></small></span><input type="checkbox" role="switch" id="shinc" checked></label>
+ <p id="shnote" aria-live="polite"></p>
+ <input id="shurl" type="text" readonly aria-label="Link to share">
+ <div class="shb"><button type="button" id="shgo" hidden>Send link</button><button type="button" id="shcopy">Copy link</button></div>
+ <p id="shmsg" aria-live="polite"></p>
+</dialog>
+
 <script>
 {
+// A shared scenario travels after the # so it never reaches a server. It can hold a salary,
+// so take it off the address, and don't load analytics on that visit (see the end of the page):
+// the browser's page-load record, which analytics reads, keeps the full original link.
+const setUrl = history.replaceState.bind(history); // the original, before analytics can wrap it
+function takeHash() {
+ const h = location.hash.slice(1);
+ if (!h.startsWith('share-')) return '';
+ try { setUrl(null, '', location.pathname + location.search); } catch (e) {}
+ return h;
+}
+let incoming = takeHash();
+window.fromShareLink = !!incoming;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const FAMS = {single:{l:'Single', a:1, k:0}, couple:{l:'Couple', a:2, k:0}, c1:{l:'Couple with 1 kid', a:2, k:1}, c2:{l:'Couple with 2 kids', a:2, k:2}};
@@ -228,7 +283,7 @@ const TIERS = ['frugal', 'optimised', 'lavish'];
 const TL = {frugal:'Frugal', optimised:'Optimised', lavish:'Lavish'};
 const ORDER = ['kw', 'sa', 'bh', 'qa', 'ae', 'om'];
 let D = null, M = null;
-let S = {view:1, c:null, city:null, salary:'', fam:'single', tier:'optimised', ov:{}};
+let S = {view:1, c:null, city:null, salary:'', fam:'single', tier:'optimised', ov:{}, role:null, lvl:null};
 
 const small = cur => ['KWD','BHD','OMR'].includes(cur);
 const rnd = (v, cur) => small(cur) ? Math.round(v) : Math.round(v / 10) * 10;
@@ -260,11 +315,11 @@ function calc(cKey, cityId, fam, tier, salary) {
  let carNote = null;
  if (tier === 'frugal') add('move', 'Public transport and cabs', c.pt * (F.a + .3 * F.k), 'Metro or buses where they exist, ride-hailing for the rest', c.src.living);
  else {
-  const K = D.car, type = tier === 'lavish' ? 'suv' : 'sedan', price = usd(type === 'suv' ? K.suvUSD : K.sedanUSD);
+  const K = D.car, type = tier === 'lavish' ? 'suv' : 'sedan', price = C.car?.[type] ?? usd(type === 'suv' ? K.suvUSD : K.sedanUSD);
   const P = price * (1 - K.downPct / 100), r = K.ratePct / 1200, n = K.years * 12;
   const emi = P * r / (1 - (1 + r) ** -n), fuel = K.litres[type] * C.fuel, ins = price * K.insurancePct / 100 / 12, upk = usd(K.upkeepUSD[type]) + usd(K.registrationUSD) / 12;
   const parts = [['loan EMI', emi], ['fuel', fuel], ['insurance', ins], ['upkeep and registration', upk], ['tolls and parking', c.tolls]];
-  add('move', type === 'suv' ? 'Car: mid-size SUV' : 'Car: mid-size sedan', parts.reduce((s, p) => s + p[1], 0), parts.map(([l, v]) => `${l} ${money(rnd(v, cur), cur)}`).join(' · '), D.sources.fuel);
+  add('move', type === 'suv' ? 'Car: mid-size SUV' : 'Car: mid-size sedan', parts.reduce((s, p) => s + p[1], 0), parts.map(([l, v]) => `${l} ${money(rnd(v, cur), cur)}`).join(' · '), C.car?.src || D.sources.fuel);
   carNote = `car down payment of ${money(rnd(price * K.downPct / 100, cur), cur)} (car price about ${money(rnd(price, cur), cur)})`;
  }
  if (F.k) add('school', 'School fees', c.school[ti] * F.k / 12, `${F.k} child${F.k > 1 ? 'ren' : ''} at ${['a budget Indian-curriculum school', 'a mid-range school (top Indian or lower-fee British)', 'a premium international school'][ti]}, about ${money(rnd(c.school[ti], cur), cur)} a year each, spread over 12 months`, c.src.school);
@@ -281,6 +336,30 @@ function verdict(p, left) {
  if (p < 25) return {k:'ok', l:'Manageable', d:'10–25% of salary left', i:'✓'};
  return {k:'good', l:'Comfortable', d:'25% or more of salary left', i:'✓'};
 }
+
+// ---------- pay by job role ----------
+const LVL = ['Low', 'Typical', 'High'];
+let rolesOpen = false;
+const roleOf = () => D.salaries?.roles.find(r => r.id === S.role);
+const payOf = () => roleOf()?.cities[S.city];
+// S.lvl is the pay level the salary was filled from; null once someone types their own figure
+function fillPay() { const p = payOf(); if (p && S.lvl != null) S.salary = String(p.pay[S.lvl]); }
+function rolesHtml() {
+ if (!D.salaries) return '';
+ if (!rolesOpen && !S.role) return '<button type="button" class="linkbtn" id="roleopen">Don\'t have an offer yet? Pick a role</button>';
+ const p = payOf();
+ return `<span class="lab" style="font-size:14px;color:var(--mute)">No offer yet? Pick a role to fill in typical pay</span>
+  <div class="seg" role="group" aria-label="Job role">${D.salaries.roles.map(r => `<button type="button" data-role="${r.id}" aria-pressed="${S.role === r.id}">${esc(r.name)}</button>`).join('')}</div>` + (p ? `
+  <div class="pay" role="group" aria-label="Pay level">${LVL.map((l, i) => `<button type="button" data-lvl="${i}" aria-pressed="${S.lvl === i}"><small>${l}</small>${p.pay[i].toLocaleString('en-US')}</button>`).join('')}</div>
+  <p>${p.estimated ? 'Our estimate' : 'Based on published pay'} for ${esc(cityOf().name)}${p.local ? ', using local market knowledge' : ''}, housing and transport allowances included. Low is starting out, high is senior or a large employer.${p.src ? ` <a href="${esc(p.src[1])}" target="_blank" rel="noopener">Source</a>` : ''}</p>` : '');
+}
+function renderRoles() {
+ const b = $('roles'); if (!b) return;
+ const a = document.activeElement, k = b.contains(a) ? (a.dataset.role ? `[data-role="${a.dataset.role}"]` : a.dataset.lvl ? `[data-lvl="${a.dataset.lvl}"]` : '[data-role]') : null;
+ b.innerHTML = rolesHtml();
+ if (k) b.querySelector(k)?.focus();
+}
+function showPay() { fillPay(); $('sal').value = S.salary ? Number(S.salary).toLocaleString('en-US') : ''; $('err').textContent = ''; renderRoles(); save(); }
 
 // ---------- map ----------
 const LABELS = {sa:[395,335,'Saudi Arabia',0], ae:[705,338,'UAE',0], om:[820,470,'Oman',0], qa:[668,232,'Qatar',1,[624,262]], bh:[596,178,'Bahrain',1,[588,230]], kw:[540,88,'Kuwait',1,[492,95]]};
@@ -314,14 +393,14 @@ function sizeMap(w) {
 }
 const mapRO = new ResizeObserver(() => sizeMap()); mapRO.observe($('map'));
 $('map').addEventListener('click', e => {
- const ci = e.target.closest('[data-city]'); if (ci) { S.city = ci.dataset.city; drawMap(); renderPanel(); return; }
+ const ci = e.target.closest('[data-city]'); if (ci) { S.city = ci.dataset.city; fillPay(); drawMap(); renderPanel(); save(); return; }
  const t = e.target.closest('[data-c]'); if (t) pickCountry(t.dataset.c);
 });
 $('map').addEventListener('keydown', e => { const t = e.target.closest('[data-c]'); if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pickCountry(t.dataset.c); } });
 $('map').addEventListener('pointerover', e => { const t = e.target.closest('.hit'); if (t) $('map').querySelector(`path[data-c="${t.dataset.c}"]`)?.classList.add('hov'); });
 $('map').addEventListener('pointerout', e => { const t = e.target.closest('.hit'); if (t) $('map').querySelector(`path[data-c="${t.dataset.c}"]`)?.classList.remove('hov'); });
 function pickCountry(k) {
- if (S.c !== k) { S.c = k; S.city = D.countries[k].cities[0].id; S.salary = ''; }
+ if (S.c !== k) { S.c = k; S.city = D.countries[k].cities[0].id; S.salary = ''; if (S.role) { S.lvl ??= 1; fillPay(); } }
  drawMap(); renderPanel(); save();
  if (matchMedia('(max-width:860px)').matches) $('panel').scrollIntoView({block:'start', behavior:matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
 }
@@ -338,9 +417,9 @@ function renderPanel() {
  sizeMap();
  if (!S.c) { p.innerHTML = ''; return; }
  const C = ctry();
- p.innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap"><h3>${esc(C.name)}</h3><button type="button" class="linkbtn" id="allc">Back to the full map</button></div>
+ p.innerHTML = `${S.shared && !S.salary ? '<p class="pnote">Someone shared this setup with you. Enter your salary to see your month.</p>' : ''}<div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap"><h3>${esc(C.name)}</h3><button type="button" class="linkbtn" id="allc">Back to the full map</button></div>
   ${C.cities.length > 1 ? `<div class="f"><span class="lab">City</span><div class="seg" role="group" aria-label="City">${C.cities.map(c => `<button type="button" data-city="${c.id}" aria-pressed="${S.city === c.id}">${esc(c.name)}</button>`).join('')}</div></div>` : `<p style="margin:4px 0 0;color:var(--mute)">${esc(C.cities[0].name)}</p>`}
-  <div class="f"><label for="sal">Monthly salary offered, all allowances included</label><div class="money"><span>${C.cur}</span><input id="sal" type="text" inputmode="numeric" autocomplete="off" placeholder="${small(C.cur) ? '1,500' : '15,000'}" value="${esc(S.salary ? Number(S.salary).toLocaleString('en-US') : '')}"></div></div>
+  <div class="f"><label for="sal">Monthly salary offered, all allowances included</label><div class="money"><span>${C.cur}</span><input id="sal" type="text" inputmode="numeric" autocomplete="off" placeholder="${small(C.cur) ? '1,500' : '15,000'}" value="${esc(S.salary ? Number(S.salary).toLocaleString('en-US') : '')}"></div><div class="roles" id="roles">${rolesHtml()}</div></div>
   <div class="f"><label for="fam">Who's moving</label><select id="fam">${Object.entries(FAMS).map(([k, f]) => `<option value="${k}" ${S.fam === k ? 'selected' : ''}>${f.l}</option>`).join('')}</select></div>
   <div class="f"><span class="lab">Lifestyle you're after</span><div class="tiers" id="tiers">${TIERS.map(t => `<button type="button" data-tier="${t}" aria-pressed="${S.tier === t}"><b>${TL[t]}</b><small>${tierBlurb(t)}</small></button>`).join('')}</div></div>
   <button type="button" class="go" id="go">See my month</button><p class="err" id="err" aria-live="polite"></p>`;
@@ -349,16 +428,20 @@ $('panel').addEventListener('click', e => {
  const t = e.target;
  const c = t.closest('[data-c]'); if (c) { pickCountry(c.dataset.c); return; }
  if (t.closest('#allc')) { S.c = null; S.city = null; drawMap(); renderPanel(); save(); return; }
- const ci = t.closest('[data-city]'); if (ci) { S.city = ci.dataset.city; ci.parentNode.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === ci)); drawMap(); save(); return; }
+ const ci = t.closest('[data-city]'); if (ci) { S.city = ci.dataset.city; ci.parentNode.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === ci)); drawMap(); showPay(); return; }
+ if (t.closest('#roleopen')) { rolesOpen = true; renderRoles(); return; }
+ const ro = t.closest('[data-role]'); if (ro) { S.role = ro.dataset.role; S.lvl = 1; showPay(); return; }
+ const lv = t.closest('[data-lvl]'); if (lv) { S.lvl = Number(lv.dataset.lvl); showPay(); return; }
  const ti = t.closest('[data-tier]'); if (ti) { S.tier = ti.dataset.tier; ti.parentNode.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === ti)); save(); return; }
  if (t.closest('#go')) {
   const v = Number(String(S.salary).replace(/[^\d.]/g, ''));
   if (!(v > 0)) { $('err').textContent = 'Enter the monthly salary to continue.'; $('sal').focus(); return; }
+  if (S.shared) { S.shared = false; try { sessionStorage.removeItem(SKEY); } catch (e) {} }
   S.view = 2; show(); window.scrollTo(0, 0);
  }
 });
 $('panel').addEventListener('input', e => {
- if (e.target.id === 'sal') { const raw = e.target.value.replace(/[^\d.]/g, ''); S.salary = raw; $('err').textContent = ''; save(); }
+ if (e.target.id === 'sal') { const raw = e.target.value.replace(/[^\d.]/g, ''); S.salary = raw; $('err').textContent = ''; if (S.lvl != null) { S.lvl = null; renderRoles(); } save(); }
  if (e.target.id === 'fam') { S.fam = e.target.value; document.querySelectorAll('#tiers button').forEach(b => b.querySelector('small').textContent = tierBlurb(b.dataset.tier)); save(); }
 });
 $('panel').addEventListener('change', e => { if (e.target.id === 'sal' && S.salary) e.target.value = Number(S.salary).toLocaleString('en-US'); });
@@ -395,7 +478,7 @@ const TI = {frugal:'leaf', optimised:'car', lavish:'gem'};
 function renderResult() {
  const sal = Number(S.salary) || 0;
  const R = calc(S.c, S.city, S.fam, S.tier, sal), cur = R.cur, v = verdict(R.pct, R.left);
- $('chips').innerHTML = [['pin', R.c.name], ['fam', FAMS[S.fam].l], ['wallet', money(sal, cur)]].map(([i, t]) => `<span class="chip">${ico(i)}${esc(t)}</span>`).join('');
+ $('chips').innerHTML = [['pin', R.c.name], ['fam', FAMS[S.fam].l], ['wallet', money(sal, cur) + (S.lvl != null && roleOf() ? ` · ${roleOf().name}, ${LVL[S.lvl].toLowerCase()}` : '')]].map(([i, t]) => `<span class="chip">${ico(i)}${esc(t)}</span>`).join('');
    $('pill').className = `pill v-${v.k}`;
  $('pill').innerHTML = `${ico(VI[v.k])}${v.l}${R.left >= 0 ? `<small>${Math.round(R.pct)}% of salary</small>` : ''}`;
  const span = Math.max(sal, R.costs);
@@ -446,12 +529,73 @@ $('back').addEventListener('click', () => { S.view = 1; show(); });
 
 function show() {
  const ok = S.view === 2 && S.c && S.city && Number(S.salary) > 0;
- $('v1').hidden = ok; $('v2').hidden = !ok;
+ $('v1').hidden = ok; $('v2').hidden = !ok; $('from').hidden = !S.shared;
  if (ok) renderResult(); else { S.view = 1; drawMap(); renderPanel(); }
  save();
 }
-const KEY = 'expat-gcc-v1';
-function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+const KEY = 'expat-gcc-v1', SKEY = 'expat-gcc-shared';
+// Someone else's scenario stays in this tab, so it never replaces the visitor's own saved one.
+function save() { try { (S.shared ? sessionStorage : localStorage).setItem(S.shared ? SKEY : KEY, JSON.stringify(S)); } catch (e) {} }
+function stored(area, key) { try { return JSON.parse(window[area].getItem(key)); } catch (e) { return null; } }
+
+// ---------- share ----------
+// #share-<city>-<family>-<lifestyle>-<salary, or x if left out>[-<lifestyle letter>-<cost>-<edited amount>]...
+const SHARE_BASE = location.origin + location.pathname;
+const COSTS = [...Object.keys(SHORT), 'move'];
+function shareUrl(withSalary) {
+ const p = ['share', S.city, S.fam, S.tier, withSalary ? Math.round(Number(S.salary)) : 'x'];
+ for (const [k, v] of Object.entries(S.ov)) { const [c, f, t, x] = k.split('|'); if (c === S.city && f === S.fam) p.push(t[0], x, Math.round(v)); }
+ return SHARE_BASE + '#' + p.join('-');
+}
+function readShare(h) {
+ const [, city, fam, tier, sal, ...ed] = h.split('-');
+ const c = ORDER.find(k => D.countries[k].cities.some(x => x.id === city));
+ if (!c || !Object.hasOwn(FAMS, fam) || !TIERS.includes(tier)) return null;
+ const num = v => /^\d{1,9}$/.test(v) ? Number(v) : null, ov = {};
+ for (let i = 0; i + 2 < ed.length; i += 3) { const t = TIERS.find(x => x[0] === ed[i]), v = num(ed[i + 2]); if (t && COSTS.includes(ed[i + 1]) && v !== null) ov[[city, fam, t, ed[i + 1]].join('|')] = v; }
+ const salary = num(sal) || '';
+ return {view:salary ? 2 : 1, c, city, salary:String(salary), fam, tier, ov, role:null, lvl:null, shared:true};
+}
+function openShared() {
+ const s = incoming && readShare(incoming); incoming = '';
+ if (!s) return false;
+ S = s; openRows.clear(); if ($('sh').open) $('sh').close(); show(); window.scrollTo(0, 0);
+ if (S.view === 1 && matchMedia('(max-width:860px)').matches) $('panel').scrollIntoView({block:'start'});
+ return true;
+}
+for (const ev of ['popstate', 'hashchange']) window.addEventListener(ev, () => { incoming = takeHash() || incoming; if (D) openShared(); });
+function fillShare() {
+ const inc = $('shinc').checked, edits = shareUrl(false).split('-').length > 5;
+ $('shwhat').textContent = `${cityOf().name}, ${FAMS[S.fam].l.toLowerCase()}, ${TL[S.tier].toLowerCase()} lifestyle${edits ? ', and the costs you edited' : ''}`;
+ $('shsal').textContent = money(Number(S.salary), ctry().cur);
+ $('shnote').textContent = inc ? 'Anyone who gets this link can see your salary, and you can\u2019t take it back once it\u2019s sent.' : 'Your salary stays out of the link. They\u2019ll enter their own to see a result.';
+ $('shurl').value = shareUrl(inc); $('shmsg').textContent = '';
+}
+$('share').addEventListener('click', () => { $('shgo').hidden = !navigator.share; fillShare(); $('sh').showModal(); });
+$('shinc').addEventListener('change', fillShare);
+$('shx').addEventListener('click', () => $('sh').close());
+$('sh').addEventListener('click', e => { if (e.target === $('sh')) { const b = $('sh').getBoundingClientRect(); if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) $('sh').close(); } });
+$('shurl').addEventListener('focus', () => $('shurl').select());
+$('shcopy').addEventListener('click', async () => {
+ try { await navigator.clipboard.writeText($('shurl').value); $('shmsg').textContent = 'Link copied. Paste it into WhatsApp or anywhere else.'; }
+ catch (e) { $('shurl').focus(); $('shurl').select(); $('shmsg').textContent = 'Couldn\u2019t copy it for you. The link is selected, so copy it from the box.'; }
+});
+$('shgo').addEventListener('click', async () => {
+ try { await navigator.share({title:'Expat life simulator', text:`What a month in ${cityOf().name} costs: ${FAMS[S.fam].l.toLowerCase()}, ${TL[S.tier].toLowerCase()} lifestyle`, url:$('shurl').value}); $('sh').close(); }
+ catch (e) { if (e.name !== 'AbortError') { $('shgo').hidden = true; $('shmsg').textContent = 'Sharing isn\u2019t available here. Copy the link instead.'; } }
+});
+$('own').addEventListener('click', startOwn);
+function startOwn() {
+ try { sessionStorage.removeItem(SKEY); } catch (e) {}
+ S = {view:1, c:null, city:null, salary:'', fam:'single', tier:'optimised', ov:{}, role:null, lvl:null}; openRows.clear();
+ restore(stored('localStorage', KEY)); show(); window.scrollTo(0, 0);
+}
+function restore(st) {
+ if (st && typeof st === 'object') S = {...S, ...st, ov:st.ov || {}};
+ if (S.c && !D.countries[S.c]) { S.c = null; S.city = null; }
+ if (S.c && !cityOf()) S.city = ctry().cities[0].id;
+ if (!payOf()) S.role = S.lvl = null;
+}
 
 async function boot(d) {
  try {
@@ -459,21 +603,31 @@ async function boot(d) {
   D = a; M = b;
  } catch (e) { $('asof').textContent = 'Couldn’t load the cost data. Reload to try again.'; return; }
  $('asof').textContent = `Costs as of ${fmtDate(D.asOf, {month:'short', year:'numeric'})}, GCC only`;
- let st = d && d.view ? d : null;
- if (!st) { try { st = JSON.parse(localStorage.getItem(KEY)); } catch (e) {} }
- if (st && typeof st === 'object') S = {...S, ...st, ov:st.ov || {}};
- // A link from a city page, such as /?city=mct, opens the form with that city chosen.
+ // A link from a city page, such as /?city=mct, opens the form with that city chosen. A share link wins over it.
  const linked = new URLSearchParams(location.search).get('city'), at = linked && ORDER.find(k => D.countries[k].cities.some(c => c.id === linked));
- if (at) { if (S.c !== at) S.salary = ''; S.c = at; S.city = linked; S.view = 1; history.replaceState(null, '', location.pathname); }
- if (S.c && !D.countries[S.c]) { S.c = null; S.city = null; }
- if (S.c && !cityOf()) S.city = ctry().cities[0].id;
- show();
+ if (!openShared()) {
+  if (at) {
+   try { sessionStorage.removeItem(SKEY); } catch (e) {}
+   restore(stored('localStorage', KEY));
+   if (S.c !== at || (S.role && S.city !== linked)) { S.salary = ''; S.role = S.lvl = null; }
+   S.c = at; S.city = linked; S.view = 1;
+  } else restore(d && d.view ? d : stored('sessionStorage', SKEY) || stored('localStorage', KEY));
+  show();
+ }
+ if (linked) setUrl(null, '', location.pathname);
  window.claude?.hot?.snapshot?.(() => S);
 }
 const hot = window.claude?.hot;
 hot?.ready ? hot.ready(boot) : boot(hot?.data ?? {});
 }
 </script>
- <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4d252b77da814405997260fb6dcfb7a6"}'></script><!-- End Cloudflare Web Analytics -->
+ <!-- Cloudflare Web Analytics, skipped when the page was opened from a share link, because that link can hold a salary --><script>
+if (!window.fromShareLink) {
+ const a = document.createElement('script');
+ a.type = 'module'; a.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+ a.setAttribute('data-cf-beacon', '{"token": "4d252b77da814405997260fb6dcfb7a6"}');
+ document.body.append(a);
+}
+</script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

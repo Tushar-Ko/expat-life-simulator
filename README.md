@@ -4,7 +4,7 @@ A static website: pick a GCC country on the map, enter the salary offered, famil
 
 Files:
 - index.html - the page
-- data.json - every cost figure, with sources and the date it was last checked (edit this to update costs)
+- data.json - every cost figure and the pay ranges by job role, with sources and the date it was last checked (edit this to update costs)
 - map.json - the map shapes
 - favicon.svg - the browser tab icon
 - cost-of-living/ - one readable page per city, for people and search engines. Built from data.json, so don't edit these by hand

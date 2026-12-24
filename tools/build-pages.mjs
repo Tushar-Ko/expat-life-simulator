@@ -18,7 +18,9 @@ const from = app.indexOf('const FAMS'), to = app.indexOf('// ---------- map ----
 if (from < 0 || to < from) throw new Error('Could not find the cost model in index.html (looked from "const FAMS" to the "map" comment)');
 const { calc, verdict, home, FAMS, TIERS, TL, money, small } = new Function('DATA', `${app.slice(from, to)}
 D = DATA; return {calc, verdict, home, FAMS, TIERS, TL, money, small};`)(D);
-const analytics = (app.match(/<!-- Cloudflare Web Analytics -->[\s\S]*?<!-- End Cloudflare Web Analytics -->/) || [''])[0];
+const token = app.match(/"token": "([0-9a-f]+)"/)?.[1];
+if (!token) throw new Error('Could not find the Cloudflare analytics token in index.html');
+const analytics = `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${token}"}'></script>`;
 
 // ---------- helpers ----------
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -107,7 +109,7 @@ function cityPage(x) {
 
   const rank = [...CITIES].sort((p, q) => costs(q, 'c2', mid) / D.usdPer[q.cur] - costs(p, 'c2', mid) / D.usdPer[p.cur]);
   const others = rank.filter(o => o !== x);
-  const src = [...new Map(Object.values(c.src).concat(D.sources.fuel ? [D.sources.fuel] : [], C.levyPerDependent ? [D.sources.levy] : []).map(s => [s.join(), s])).values()];
+  const src = [...new Map(Object.values(c.src).concat([C.car?.src, D.sources.fuel].filter(Boolean), C.levyPerDependent ? [D.sources.levy] : []).map(s => [s.join(), s])).values()];
 
   return page({ path: x.url, title, desc, crumbs: [['Expat life simulator', '/'], ['Cost of living in the Gulf', `/${DIR}/`], [c.name, x.url]], body: `
 <section class="hero"><div class="wrap">

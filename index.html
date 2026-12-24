@@ -288,7 +288,7 @@ function rolesHtml() {
  return `<span class="lab" style="font-size:14px;color:var(--mute)">No offer yet? Pick a role to fill in typical pay</span>
   <div class="seg" role="group" aria-label="Job role">${D.salaries.roles.map(r => `<button type="button" data-role="${r.id}" aria-pressed="${S.role === r.id}">${esc(r.name)}</button>`).join('')}</div>` + (p ? `
   <div class="pay" role="group" aria-label="Pay level">${LVL.map((l, i) => `<button type="button" data-lvl="${i}" aria-pressed="${S.lvl === i}"><small>${l}</small>${p.pay[i].toLocaleString('en-US')}</button>`).join('')}</div>
-  <p>${p.estimated ? 'Our estimate' : 'Based on published pay'} for ${esc(cityOf().name)}, housing and transport allowances included. Low is starting out, high is senior or a large employer. <a href="${esc(p.src[1])}" target="_blank" rel="noopener">Source</a></p>` : '');
+  <p>${p.estimated ? 'Our estimate' : 'Based on published pay'} for ${esc(cityOf().name)}${p.local ? ', using local market knowledge' : ''}, housing and transport allowances included. Low is starting out, high is senior or a large employer.${p.src ? ` <a href="${esc(p.src[1])}" target="_blank" rel="noopener">Source</a>` : ''}</p>` : '');
 }
 function renderRoles() {
  const b = $('roles'); if (!b) return;

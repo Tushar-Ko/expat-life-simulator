@@ -14,7 +14,7 @@
  },
  "salaries": {
   "asOf": "2026-12-23",
-  "notes": "Total monthly pay in local currency, basic plus housing and transport allowances, before bonus. pay = [low, typical, high]: low = starting out or a smaller employer, high = senior or a large employer. estimated = our adjustment, not a published figure for that city. Abu Dhabi uses UAE-wide figures (nurse typical is Abu Dhabi's own). Sharjah is about 20% below Dubai; Jeddah and Dammam about 10% below Riyadh. Bahrain and Oman civil engineer and Bahrain project manager figures are published basic pay plus about 25% for allowances.",
+  "notes": "Total monthly pay in local currency, basic plus housing and transport allowances, before bonus. pay = [low, typical, high]: low = starting out or a smaller employer, high = senior or a large employer. estimated = our adjustment, not a published figure for that city. Abu Dhabi uses UAE-wide figures (nurse typical is Abu Dhabi's own). Sharjah is about 20% below Dubai; Jeddah and Dammam about 10% below Riyadh. Bahrain and Oman civil engineer and Bahrain project manager figures are published basic pay plus about 25% for allowances. local = set from local market knowledge (Muscat product manager range, and Muscat project manager high for 12+ years of experience); keep these over published figures when refreshing.",
   "roles": [
    {"id": "dev", "name": "Software developer", "cities": {
     "dxb": {"pay": [8000, 14000, 35000], "src": ["Parwazio, software engineer pay in the UAE 2026", "https://www.parwazio.com/en/salaries/uae/software-engineer"]},
@@ -38,7 +38,7 @@
     "doh": {"pay": [13500, 21000, 35500], "src": ["Glassdoor, product manager pay in Doha 2026", "https://www.glassdoor.com/Salaries/doha-product-manager-salary-SRCH_IL.0,4_IC3527223_KO5,20.htm"]},
     "kwi": {"pay": [900, 1600, 3000], "estimated": true, "src": ["MenaJobs, product manager pay across the GCC", "https://menajobs.me/salary-comparison/product-manager"]},
     "bah": {"pay": [800, 1350, 2500], "estimated": true, "src": ["MenaJobs, product manager pay in Bahrain 2026", "https://menajobs.me/salary/product-manager/bahrain"]},
-    "mct": {"pay": [850, 1200, 1800], "estimated": true, "src": ["Glassdoor, product manager pay in Oman 2026", "https://www.glassdoor.com/Salaries/oman-product-manager-salary-SRCH_IL.0,4_IN167_KO5,20.htm"]}
+    "mct": {"pay": [1500, 1750, 2500], "estimated": true, "local": true}
    }},
    {"id": "civil", "name": "Civil engineer", "cities": {
     "dxb": {"pay": [5000, 8000, 13000], "src": ["Parwazio, civil engineer pay in the UAE 2026", "https://www.parwazio.com/en/salaries/uae/civil-engineer"]},
@@ -74,7 +74,7 @@
     "doh": {"pay": [6000, 15000, 30000], "src": ["GulfTalent, project manager pay in Qatar", "https://www.gulftalent.com/qatar/salaries/project-manager"]},
     "kwi": {"pay": [800, 1500, 3000], "estimated": true, "src": ["Glassdoor, project manager pay in Kuwait 2026", "https://www.glassdoor.com/Salaries/kuwait-project-manager-salary-SRCH_IL.0,6_IN137_KO7,22.htm"]},
     "bah": {"pay": [700, 1250, 2700], "estimated": true, "src": ["PayScale, project manager base pay in Bahrain 2026, allowances added", "https://www.payscale.com/research/BH/Job=Project_Manager%2C_(Unspecified_Type_%2F_General)/Salary"]},
-    "mct": {"pay": [1000, 1400, 2000], "estimated": true, "src": ["Glassdoor, project manager pay in Oman 2026", "https://www.glassdoor.com/Salaries/oman-project-manager-salary-SRCH_IL.0,4_IN167_KO5,20.htm"]}
+    "mct": {"pay": [1000, 1400, 3000], "estimated": true, "local": true, "src": ["Glassdoor, project manager pay in Oman 2026", "https://www.glassdoor.com/Salaries/oman-project-manager-salary-SRCH_IL.0,4_IN167_KO5,20.htm"]}
    }}
   ]
  },

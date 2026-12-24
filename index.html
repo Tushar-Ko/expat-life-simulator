@@ -252,11 +252,11 @@ function calc(cKey, cityId, fam, tier, salary) {
  let carNote = null;
  if (tier === 'frugal') add('move', 'Public transport and cabs', c.pt * (F.a + .3 * F.k), 'Metro or buses where they exist, ride-hailing for the rest', c.src.living);
  else {
-  const K = D.car, type = tier === 'lavish' ? 'suv' : 'sedan', price = usd(type === 'suv' ? K.suvUSD : K.sedanUSD);
+  const K = D.car, type = tier === 'lavish' ? 'suv' : 'sedan', price = C.car?.[type] ?? usd(type === 'suv' ? K.suvUSD : K.sedanUSD);
   const P = price * (1 - K.downPct / 100), r = K.ratePct / 1200, n = K.years * 12;
   const emi = P * r / (1 - (1 + r) ** -n), fuel = K.litres[type] * C.fuel, ins = price * K.insurancePct / 100 / 12, upk = usd(K.upkeepUSD[type]) + usd(K.registrationUSD) / 12;
   const parts = [['loan EMI', emi], ['fuel', fuel], ['insurance', ins], ['upkeep and registration', upk], ['tolls and parking', c.tolls]];
-  add('move', type === 'suv' ? 'Car: mid-size SUV' : 'Car: mid-size sedan', parts.reduce((s, p) => s + p[1], 0), parts.map(([l, v]) => `${l} ${money(rnd(v, cur), cur)}`).join(' · '), D.sources.fuel);
+  add('move', type === 'suv' ? 'Car: mid-size SUV' : 'Car: mid-size sedan', parts.reduce((s, p) => s + p[1], 0), parts.map(([l, v]) => `${l} ${money(rnd(v, cur), cur)}`).join(' · '), C.car?.src || D.sources.fuel);
   carNote = `car down payment of ${money(rnd(price * K.downPct / 100, cur), cur)} (car price about ${money(rnd(price, cur), cur)})`;
  }
  if (F.k) add('school', 'School fees', c.school[ti] * F.k / 12, `${F.k} child${F.k > 1 ? 'ren' : ''} at ${['a budget Indian-curriculum school', 'a mid-range school (top Indian or lower-fee British)', 'a premium international school'][ti]}, about ${money(rnd(c.school[ti], cur), cur)} a year each, spread over 12 months`, c.src.school);
